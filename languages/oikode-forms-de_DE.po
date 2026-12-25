@@ -1,0 +1,705 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de_DE\n"
+
+msgid "Oikode Forms"
+msgstr "Oikode Forms"
+
+msgid "https://github.com/Oikode/oikode-forms"
+msgstr "https://github.com/Oikode/oikode-forms"
+
+msgid "Formular-Builder: Mehrseiten-Formulare mit Containern, Conditional Logic, Mail-Versand (SMTP), Einträge-Verwaltung und PDF-Export."
+msgstr "Formular-Builder: Mehrseiten-Formulare mit Containern, Conditional Logic, Mail-Versand (SMTP), Einträge-Verwaltung und PDF-Export."
+
+msgid "Kai Naumann / Oikode"
+msgstr "Kai Naumann / Oikode"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Forms"
+msgstr "Formulare"
+
+msgid "New form"
+msgstr "Neues Formular"
+
+msgid "Entries"
+msgstr "Einträge"
+
+msgid "Templates"
+msgstr "Vorlagen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Add page"
+msgstr "Seite hinzufügen"
+
+msgid "Add section"
+msgstr "Sektion hinzufügen"
+
+msgid "Section"
+msgstr "Sektion"
+
+msgid "Fields"
+msgstr "Felder"
+
+msgid "Click a field type or drag it here"
+msgstr "Feldtyp anklicken oder hierher ziehen"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+msgid "Really delete this element?"
+msgstr "Element wirklich löschen?"
+
+msgid "E-mails"
+msgstr "E-Mails"
+
+msgid "Form settings"
+msgstr "Form-Einstellungen"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "columns"
+msgstr "Spalten"
+
+msgid "Select a field to edit its settings."
+msgstr "Feld auswählen, um seine Einstellungen zu bearbeiten."
+
+msgid "Field settings"
+msgstr "Feld-Einstellungen"
+
+msgid "Conditional logic"
+msgstr "Bedingte Logik"
+
+msgid "Add condition"
+msgstr "Bedingung hinzufügen"
+
+msgid "Show only if"
+msgstr "Nur anzeigen, wenn"
+
+msgid "equals"
+msgstr "ist gleich"
+
+msgid "not equals"
+msgstr "ist ungleich"
+
+msgid "contains"
+msgstr "enthält"
+
+msgid "is empty"
+msgstr "ist leer"
+
+msgid "is not empty"
+msgstr "ist nicht leer"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "— field —"
+msgstr "— Feld —"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Live preview — interactive, but submissions are disabled."
+msgstr "Live-Vorschau — interaktiv, aber ohne echte Einsendungen."
+
+msgid "Label"
+msgstr "Beschriftung"
+
+msgid "Field name (key)"
+msgstr "Feldname (Schlüssel)"
+
+msgid "Required"
+msgstr "Pflichtfeld"
+
+msgid "Placeholder"
+msgstr "Platzhalter"
+
+msgid "Help text"
+msgstr "Hilfetext"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "Options (one per line)"
+msgstr "Optionen (eine pro Zeile)"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Step"
+msgstr "Schrittweite"
+
+msgid "Rows"
+msgstr "Zeilen"
+
+msgid "Heading level"
+msgstr "Überschriften-Ebene"
+
+msgid "Content"
+msgstr "Inhalt"
+
+msgid "Image URL"
+msgstr "Bild-URL"
+
+msgid "Alt text"
+msgstr "Alt-Text"
+
+msgid "Accepted file types"
+msgstr "Erlaubte Dateitypen"
+
+msgid "Multiple files"
+msgstr "Mehrere Dateien"
+
+msgid "Checkbox text"
+msgstr "Checkbox-Text"
+
+msgid "Default value"
+msgstr "Standardwert"
+
+msgid "Full"
+msgstr "Ganze Breite"
+
+msgid "Half"
+msgstr "Halb"
+
+msgid "Third"
+msgstr "Drittel"
+
+msgid "Thank you"
+msgstr "Danke"
+
+msgid "Thank you for your message!"
+msgstr "Vielen Dank für Ihre Nachricht!"
+
+msgid "Form"
+msgstr "Formular"
+
+msgid "Forms, submissions and mail delivery at a glance."
+msgstr "Formulare, Einsendungen und Mail-Versand im Überblick."
+
+msgid "created forms"
+msgstr "angelegte Formulare"
+
+msgid "Manage"
+msgstr "Verwalten"
+
+msgid "today"
+msgstr "heute"
+
+msgid "unread entries"
+msgstr "ungelesene Einträge"
+
+msgid "Open entries"
+msgstr "Offene Einträge"
+
+msgid "Mail"
+msgstr "Mail"
+
+msgid "logged mails — transport: %s"
+msgstr "geloggte Mails — Transport: %s"
+
+msgid "Mail settings"
+msgstr "Mail-Einstellungen"
+
+msgid "Latest submissions"
+msgstr "Letzte Einsendungen"
+
+msgid "No submissions yet."
+msgstr "Noch keine Einsendungen."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Entry not found."
+msgstr "Eintrag nicht gefunden."
+
+msgid "Entry #%1$d — %2$s"
+msgstr "Eintrag #%1$d — %2$s"
+
+msgid "Back to entries"
+msgstr "Zurück zu den Einträgen"
+
+msgid "Mark new"
+msgstr "Als neu markieren"
+
+msgid "Mark read"
+msgstr "Als gelesen markieren"
+
+msgid "Archive"
+msgstr "Archivieren"
+
+msgid "Delete this entry?"
+msgstr "Diesen Eintrag löschen?"
+
+msgid "All form submissions."
+msgstr "Alle Formular-Einsendungen."
+
+msgid "Entry deleted."
+msgstr "Eintrag gelöscht."
+
+msgid "All forms"
+msgstr "Alle Formulare"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "No entries."
+msgstr "Keine Einträge."
+
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+msgid "Form saved."
+msgstr "Formular gespeichert."
+
+msgid "Page created:"
+msgstr "Seite erstellt:"
+
+msgid "Edit page"
+msgstr "Seite bearbeiten"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Form title"
+msgstr "Formulartitel"
+
+msgid "Save form"
+msgstr "Formular speichern"
+
+msgid "Save as template"
+msgstr "Als Vorlage speichern"
+
+msgid "Create page"
+msgstr "Seite erstellen"
+
+msgid "Click to copy"
+msgstr "Klicken zum Kopieren"
+
+msgid "The form editor requires JavaScript."
+msgstr "Der Formular-Editor benötigt JavaScript."
+
+msgid "All forms. Embed via shortcode [okf_form id=\"…\"] or the Gutenberg block."
+msgstr "Alle Formulare. Einbindung per Shortcode [okf_form id=\"…\"] oder Gutenberg-Block."
+
+msgid "Form deleted."
+msgstr "Formular gelöscht."
+
+msgid "Template saved."
+msgstr "Vorlage gespeichert."
+
+msgid "Template deleted."
+msgstr "Vorlage gelöscht."
+
+msgid "Start from a template:"
+msgstr "Aus Vorlage starten:"
+
+msgid "Choose template"
+msgstr "Vorlage wählen"
+
+msgid "No forms yet. Create your first form."
+msgstr "Noch keine Formulare. Erstes Formular anlegen."
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Delete form including all entries?"
+msgstr "Formular inkl. aller Einträge löschen?"
+
+msgid "Form builder: multi-page forms, mail delivery, entries and file uploads."
+msgstr "Formular-Builder: Mehrseiten-Formulare, Mail-Versand, Einträge und Datei-Uploads."
+
+msgid "Data & uninstall"
+msgstr "Daten & Deinstallation"
+
+msgid "Delete data on uninstall"
+msgstr "Daten bei Deinstallation löschen"
+
+msgid "Remove forms, entries, mail log and settings when the plugin is deleted"
+msgstr "Formulare, Einträge, Mail-Log und Einstellungen beim Löschen des Plugins entfernen"
+
+msgid "Off by default — data is kept on uninstall."
+msgstr "Standardmäßig aus — Daten bleiben bei Deinstallation erhalten."
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Privacy"
+msgstr "Datenschutz"
+
+msgid "Store IP address"
+msgstr "IP-Adresse speichern"
+
+msgid "Save the sender IP with each entry"
+msgstr "Absender-IP mit jedem Eintrag speichern"
+
+msgid "Off by default — enable only if legally required."
+msgstr "Standardmäßig aus — nur aktivieren, wenn rechtlich nötig."
+
+msgid "Store user agent"
+msgstr "User-Agent speichern"
+
+msgid "Save the browser user agent with each entry"
+msgstr "Browser-User-Agent mit jedem Eintrag speichern"
+
+msgid "Test mail:"
+msgstr "Testmail:"
+
+msgid "sent to %s"
+msgstr "gesendet an %s"
+
+msgid "failed — see mail log"
+msgstr "fehlgeschlagen — siehe Mail-Log"
+
+msgid "Mail delivery"
+msgstr "Mail-Versand"
+
+msgid "Transport"
+msgstr "Transport"
+
+msgid "From address"
+msgstr "Absender-Adresse"
+
+msgid "From name"
+msgstr "Absender-Name"
+
+msgid "Reply-To"
+msgstr "Antwort-an"
+
+msgid "SMTP server"
+msgstr "SMTP-Server"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "SMTP auth"
+msgstr "SMTP-Auth"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Send test mail"
+msgstr "Testmail senden"
+
+msgid "Mail log"
+msgstr "Mail-Log"
+
+msgid "No mails logged yet."
+msgstr "Noch keine Mails geloggt."
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "To"
+msgstr "An"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "File uploads"
+msgstr "Datei-Uploads"
+
+msgid "Max. file size (MB)"
+msgstr "Max. Dateigröße (MB)"
+
+msgid "Allowed extensions"
+msgstr "Erlaubte Dateiendungen"
+
+msgid "Comma-separated, without dots: jpg,png,pdf"
+msgstr "Kommagetrennt, ohne Punkt: jpg,png,pdf"
+
+msgid "Delivery"
+msgstr "Versand"
+
+msgid "System"
+msgstr "System"
+
+msgid "Mail & SMTP"
+msgstr "Mail & SMTP"
+
+msgid "Uploads"
+msgstr "Uploads"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Mail delivery, uploads, privacy and data."
+msgstr "Mail-Versand, Uploads, Datenschutz und Daten."
+
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+msgid "Settings sections"
+msgstr "Einstellungs-Bereiche"
+
+msgid "Start a new form from a template. Save your own templates in the editor via \"Save as template\"."
+msgstr "Neues Formular aus Vorlage starten. Eigene Vorlagen im Editor über „Als Vorlage speichern\" anlegen."
+
+msgid "custom"
+msgstr "eigene"
+
+msgid "%d field"
+msgid_plural "%d fields"
+msgstr[0] "%d Feld"
+msgstr[1] "%d Felder"
+
+msgid "Form title…"
+msgstr "Formulartitel…"
+
+msgid "Create form"
+msgstr "Formular erstellen"
+
+msgid "Delete template?"
+msgstr "Vorlage löschen?"
+
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+msgid "Submit"
+msgstr "Absenden"
+
+msgid "Thank you! Your submission was received."
+msgstr "Danke! Ihre Nachricht wurde empfangen."
+
+msgid "Thanks for your message"
+msgstr "Danke für Ihre Nachricht"
+
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "E-Mail"
+msgstr "E-Mail"
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "I accept the privacy policy."
+msgstr "Ich akzeptiere die Datenschutzerklärung."
+
+msgid "Event registration"
+msgstr "Veranstaltungs-Anmeldung"
+
+msgid "Participants"
+msgstr "Teilnehmer"
+
+msgid "Notes"
+msgstr "Anmerkungen"
+
+msgid "Feedback"
+msgstr "Feedback"
+
+msgid "How satisfied are you?"
+msgstr "Wie zufrieden sind Sie?"
+
+msgid "What did you like?"
+msgstr "Was hat Ihnen gefallen?"
+
+msgid "What could we improve?"
+msgstr "Was können wir verbessern?"
+
+msgid "E-Mail (optional)"
+msgstr "E-Mail (optional)"
+
+msgid "Select"
+msgstr "Auswahl"
+
+msgid "Invalid selection."
+msgstr "Ungültige Auswahl."
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Checkbox"
+msgstr "Checkbox"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Checkboxes"
+msgstr "Checkboxen"
+
+msgid "Please select at least one option."
+msgstr "Bitte mindestens eine Option auswählen."
+
+msgid "Consent"
+msgstr "Einwilligung"
+
+msgid "Please enter a valid date."
+msgstr "Bitte ein gültiges Datum eingeben."
+
+msgid "Date & time"
+msgstr "Datum & Uhrzeit"
+
+msgid "File upload"
+msgstr "Datei-Upload"
+
+msgid "Heading"
+msgstr "Überschrift"
+
+msgid "Paragraph"
+msgstr "Absatz"
+
+msgid "Divider"
+msgstr "Trennlinie"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Please enter a valid email address."
+msgstr "Bitte eine gültige E-Mail-Adresse eingeben."
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Please enter a valid URL."
+msgstr "Bitte eine gültige URL eingeben."
+
+msgid "Number"
+msgstr "Zahl"
+
+msgid "Please enter a number."
+msgstr "Bitte eine Zahl eingeben."
+
+msgid "Value is too small."
+msgstr "Wert ist zu klein."
+
+msgid "Value is too large."
+msgstr "Wert ist zu groß."
+
+msgid "Hidden field"
+msgstr "Verstecktes Feld"
+
+msgid "Textarea"
+msgstr "Textbereich"
+
+msgid "Form not found."
+msgstr "Formular nicht gefunden."
+
+msgid "Form #%d — saved version. Submissions create real entries and mails."
+msgstr "Formular #%d — gespeicherter Stand. Einsendungen erzeugen echte Einträge und Mails."
+
+msgid "oikode-forms: Form not found."
+msgstr "oikode-forms: Formular nicht gefunden."
+
+msgid "We received your submission"
+msgstr "Wir haben Ihre Nachricht erhalten"
+
+msgid "wp_mail returned false"
+msgstr "wp_mail gab false zurück"
+
+msgid "This is a test mail from oikode-forms."
+msgstr "Dies ist eine Testmail von oikode-forms."
+
+msgid "Leave this field empty"
+msgstr "Dieses Feld bitte leer lassen"
+
+msgid "Step %d"
+msgstr "Schritt %d"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Untitled form"
+msgstr "Unbenanntes Formular"
+
+msgid "Upload failed."
+msgstr "Upload fehlgeschlagen."
+
+msgid "File is too large."
+msgstr "Datei ist zu groß."
+
+msgid "File type not allowed."
+msgstr "Dateityp nicht erlaubt."
+
+msgid "Could not store the file."
+msgstr "Datei konnte nicht gespeichert werden."
+
+msgid "Submission rejected."
+msgstr "Einsendung abgelehnt."
+
+msgid "Submission was too fast. Please try again."
+msgstr "Einsendung war zu schnell. Bitte erneut versuchen."
+
+msgid "Security check failed. Please reload the page."
+msgstr "Sicherheitsprüfung fehlgeschlagen. Bitte Seite neu laden."
+
+msgid "Please check the highlighted fields."
+msgstr "Bitte die markierten Felder prüfen."
+
+msgid "Beliebiges Formular (per Token)"
+msgstr "Beliebiges Formular (per Token)"
+
+msgid "Formular einschränken (optional)"
+msgstr "Formular einschränken (optional)"
+
+msgid "Überschrift (optional)"
+msgstr "Überschrift (optional)"
+
+msgid "Rendert die Eingaben des Absenders (Tabelle/Liste lt. Form-Einstellung). Nur sichtbar nach einer Einsendung."
+msgstr "Rendert die Eingaben des Absenders (Tabelle/Liste lt. Form-Einstellung). Nur sichtbar nach einer Einsendung."
+
+msgid "Form wählen…"
+msgstr "Form wählen…"
+
+msgid "Formular"
+msgstr "Formular"
+
+msgid "Bitte ein Formular auswählen."
+msgstr "Bitte ein Formular auswählen."
+
+msgid "Oikode Form Feedback"
+msgstr "Oikode Form Feedback"
+
+msgid "Zeigt auf einer Danke-/Feedback-Seite die Zusammenfassung der letzten Formular-Einsendung an."
+msgstr "Zeigt auf einer Danke-/Feedback-Seite die Zusammenfassung der letzten Formular-Einsendung an."
+
+msgid "Oikode Form"
+msgstr "Oikode Form"
+
+msgid "Zeigt ein oikode-forms-Formular an."
+msgstr "Zeigt ein oikode-forms-Formular an."
+
