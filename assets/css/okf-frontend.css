@@ -1,0 +1,79 @@
+/**
+ * oikode-forms – Frontend
+ */
+
+.okf-wrap { max-width: 760px; }
+.okf-form { font-size: 15px; }
+
+.okf-page { border: 0; padding: 0; margin: 0; }
+.okf-page.is-hidden, .okf-btn.is-hidden { display: none; }
+
+/* Schrittanzeige */
+.okf-steps { display: flex; gap: 8px; list-style: none; margin: 0 0 20px; padding: 0; counter-reset: okf-step; }
+.okf-step { flex: 1; padding: 8px 10px; border-bottom: 3px solid #dcdcde; color: #646970; font-size: 13px; }
+.okf-step::before { counter-increment: okf-step; content: counter(okf-step) ". "; font-weight: 600; }
+.okf-step.is-active { border-color: #667eea; color: #1d2327; font-weight: 600; }
+.okf-step.is-done { border-color: #00a32a; }
+
+/* Container-Grid */
+.okf-container { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 4px; }
+.okf-container.okf-cols-2 .okf-field { flex-basis: calc(50% - 8px); }
+.okf-container.okf-cols-3 .okf-field { flex-basis: calc(33.333% - 11px); }
+
+/* Felder */
+.okf-field { flex: 1 1 100%; margin-bottom: 16px; min-width: 0; }
+.okf-field.okf-width-half { flex-basis: calc(50% - 8px); }
+.okf-field.okf-width-third { flex-basis: calc(33.333% - 11px); }
+.okf-label { display: block; font-weight: 600; margin-bottom: 4px; }
+.okf-req { color: #d63638; }
+.okf-field input[type="text"], .okf-field input[type="email"], .okf-field input[type="tel"],
+.okf-field input[type="url"], .okf-field input[type="number"], .okf-field input[type="password"],
+.okf-field input[type="date"], .okf-field input[type="datetime-local"],
+.okf-field input[type="file"], .okf-field select, .okf-field textarea {
+	width: 100%; max-width: 100%; padding: 8px 10px; border: 1px solid #8c8f94;
+	border-radius: 4px; font-size: 14px; background: #fff; box-sizing: border-box;
+}
+.okf-field input:focus, .okf-field select:focus, .okf-field textarea:focus {
+	border-color: #667eea; outline: 2px solid rgba(102, 126, 234, .25); outline-offset: 0;
+}
+.okf-opts { display: flex; flex-direction: column; gap: 6px; }
+.okf-opt { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.okf-help { display: block; font-size: 12px; color: #646970; margin-top: 4px; }
+.okf-error { display: block; font-size: 12px; color: #d63638; margin-top: 4px; }
+.okf-field.has-error input, .okf-field.has-error select, .okf-field.has-error textarea { border-color: #d63638; }
+
+.okf-heading { margin: 0 0 8px; }
+.okf-paragraph { margin: 0; color: #3c434a; }
+.okf-divider { border: 0; border-top: 1px solid #dcdcde; margin: 4px 0 12px; }
+.okf-image { max-width: 100%; height: auto; border-radius: 4px; }
+
+/* Honeypot */
+.okf-hp { position: absolute; left: -9999px; top: -9999px; height: 0; overflow: hidden; }
+
+/* Actions */
+.okf-actions { display: flex; gap: 10px; margin-top: 8px; }
+.okf-btn {
+	padding: 9px 20px; border: 1px solid #667eea; border-radius: 4px; cursor: pointer;
+	font-size: 14px; background: #fff; color: #667eea;
+}
+.okf-submit, .okf-next { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: 0; }
+.okf-submit:hover, .okf-next:hover { opacity: .92; }
+.okf-btn:disabled { opacity: .5; cursor: default; }
+
+/* Meldungen */
+.okf-success { padding: 14px 16px; background: #e9f5ec; border-left: 4px solid #00a32a; border-radius: 4px; }
+.okf-notice { padding: 14px 16px; background: #fcf0f1; border-left: 4px solid #d63638; border-radius: 4px; margin-bottom: 16px; }
+
+@media (max-width: 600px) {
+	.okf-container.okf-cols-2 .okf-field, .okf-container.okf-cols-3 .okf-field,
+	.okf-field.okf-width-half, .okf-field.okf-width-third { flex-basis: 100%; }
+}
+
+/* Feedback-Zusammenfassung (Erfolg + [okf_feedback]) */
+.okf-feedback { margin-top:12px; }
+.okf-fb-table { border-collapse:collapse; width:100%; max-width:640px; }
+.okf-fb-table th, .okf-fb-table td { border:1px solid #dcdcde; padding:8px 12px; text-align:left; vertical-align:top; }
+.okf-fb-table th { background:#f6f7f7; width:34%; font-weight:600; }
+.okf-fb-list { display:grid; grid-template-columns:minmax(140px,34%) 1fr; gap:6px 16px; max-width:640px; }
+.okf-fb-list dt { font-weight:600; }
+.okf-fb-list dd { margin:0; }

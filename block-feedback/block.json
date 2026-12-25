@@ -1,0 +1,15 @@
+{
+	"apiVersion": 3,
+	"name": "oikode-forms/feedback",
+	"title": "Oikode Form Feedback",
+	"category": "oikode",
+	"icon": "yes-alt",
+	"description": "Zeigt auf einer Danke-/Feedback-Seite die Zusammenfassung der letzten Formular-Einsendung an.",
+	"textdomain": "oikode-forms",
+	"attributes": {
+		"formId": { "type": "number", "default": 0 },
+		"heading": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "file:./index.js"
+}
