@@ -22,6 +22,7 @@ final class Menu {
 	const SLUG_EDIT     = 'oikode-forms-edit';
 	const SLUG_ENTRIES  = 'oikode-forms-entries';
 	const SLUG_TPLS     = 'oikode-forms-templates';
+	const SLUG_ADDONS   = 'oikode-forms-addons';
 	const SLUG_SETTINGS = 'oikode-forms-settings';
 
 	const PAGES = [
@@ -30,6 +31,7 @@ final class Menu {
 		self::SLUG_EDIT     => 'form-edit',
 		self::SLUG_ENTRIES  => 'entries',
 		self::SLUG_TPLS     => 'templates',
+		self::SLUG_ADDONS   => 'addons',
 		self::SLUG_SETTINGS => 'settings',
 	];
 
@@ -62,6 +64,8 @@ final class Menu {
 		add_submenu_page( self::SLUG, __( 'New form', 'oikode-forms' ), __( 'New form', 'oikode-forms' ), 'manage_options', self::SLUG_EDIT, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Entries', 'oikode-forms' ), __( 'Entries', 'oikode-forms' ), 'manage_options', self::SLUG_ENTRIES, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Templates', 'oikode-forms' ), __( 'Templates', 'oikode-forms' ), 'manage_options', self::SLUG_TPLS, [ self::class, 'render' ] );
+		add_submenu_page( self::SLUG, __( 'Addons', 'oikode-forms' ), __( 'Addons', 'oikode-forms' ), 'manage_options', self::SLUG_ADDONS, [ self::class, 'render' ] );
+		Addons::instance()->run();
 		add_submenu_page( self::SLUG, __( 'Settings', 'oikode-forms' ), __( 'Settings', 'oikode-forms' ), 'manage_options', self::SLUG_SETTINGS, [ self::class, 'render' ] );
 	}
 
