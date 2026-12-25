@@ -1,705 +1,1008 @@
 msgid ""
 msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"POT-Creation-Date: 2026-12-25T17:45:36+00:00\n"
+"PO-Revision-Date: 2026-12-25T17:45:36+00:00\n"
 "Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Plugin Name of the plugin
+#: oikode-forms.php
+#: includes/Admin/class-okf-menu.php:56
 msgid "Oikode Forms"
 msgstr "Oikode Forms"
 
+#. Plugin URI of the plugin
+#: oikode-forms.php
 msgid "https://github.com/Oikode/oikode-forms"
 msgstr "https://github.com/Oikode/oikode-forms"
 
+#. Description of the plugin
+#: oikode-forms.php
 msgid "Formular-Builder: Mehrseiten-Formulare mit Containern, Conditional Logic, Mail-Versand (SMTP), Einträge-Verwaltung und PDF-Export."
 msgstr "Formular-Builder: Mehrseiten-Formulare mit Containern, Conditional Logic, Mail-Versand (SMTP), Einträge-Verwaltung und PDF-Export."
 
+#. Author of the plugin
+#: oikode-forms.php
 msgid "Kai Naumann / Oikode"
 msgstr "Kai Naumann / Oikode"
 
+#: includes/Admin/class-okf-menu.php:60
+#: includes/Admin/views/dashboard.php:26
 msgid "Overview"
 msgstr "Übersicht"
 
+#: includes/Admin/class-okf-menu.php:61
+#: includes/Admin/views/dashboard.php:33
+#: includes/Admin/views/forms.php:17
+#: includes/Admin/views/page.php:15
+#: includes/Admin/views/page.php:23
+#: includes/Storage/class-okf-form-repository.php:18
 msgid "Forms"
 msgstr "Formulare"
 
+#: includes/Admin/class-okf-menu.php:62
+#: includes/Admin/views/dashboard.php:38
+#: includes/Admin/views/forms.php:19
 msgid "New form"
 msgstr "Neues Formular"
 
+#: includes/Admin/class-okf-menu.php:63
+#: includes/Admin/views/dashboard.php:43
+#: includes/Admin/views/entries.php:77
+#: includes/Admin/views/forms.php:47
 msgid "Entries"
 msgstr "Einträge"
 
+#: includes/Admin/class-okf-menu.php:64
+#: includes/Admin/views/templates.php:11
 msgid "Templates"
 msgstr "Vorlagen"
 
+#: includes/Admin/class-okf-menu.php:65
+#: includes/Admin/views/settings.php:41
 msgid "Settings"
 msgstr "Einstellungen"
 
+#: includes/Admin/class-okf-menu.php:100
 msgid "Page"
 msgstr "Seite"
 
+#: includes/Admin/class-okf-menu.php:101
 msgid "Add page"
 msgstr "Seite hinzufügen"
 
+#: includes/Admin/class-okf-menu.php:102
 msgid "Add section"
 msgstr "Sektion hinzufügen"
 
+#: includes/Admin/class-okf-menu.php:103
 msgid "Section"
 msgstr "Sektion"
 
+#: includes/Admin/class-okf-menu.php:104
+#: includes/Admin/views/forms.php:46
 msgid "Fields"
 msgstr "Felder"
 
+#: includes/Admin/class-okf-menu.php:105
 msgid "Click a field type or drag it here"
 msgstr "Feldtyp anklicken oder hierher ziehen"
 
+#: includes/Admin/class-okf-menu.php:106
+#: includes/Admin/views/entries.php:60
+#: includes/Admin/views/forms.php:60
+#: includes/Admin/views/templates.php:51
 msgid "Delete"
 msgstr "Löschen"
 
+#: includes/Admin/class-okf-menu.php:107
 msgid "Duplicate"
 msgstr "Duplizieren"
 
+#: includes/Admin/class-okf-menu.php:108
 msgid "Really delete this element?"
 msgstr "Element wirklich löschen?"
 
+#: includes/Admin/class-okf-menu.php:109
 msgid "E-mails"
 msgstr "E-Mails"
 
+#: includes/Admin/class-okf-menu.php:110
 msgid "Form settings"
 msgstr "Form-Einstellungen"
 
+#: includes/Admin/class-okf-menu.php:111
 msgid "Layout"
 msgstr "Layout"
 
+#: includes/Admin/class-okf-menu.php:112
 msgid "columns"
 msgstr "Spalten"
 
+#: includes/Admin/class-okf-menu.php:113
 msgid "Select a field to edit its settings."
 msgstr "Feld auswählen, um seine Einstellungen zu bearbeiten."
 
+#: includes/Admin/class-okf-menu.php:114
 msgid "Field settings"
 msgstr "Feld-Einstellungen"
 
+#: includes/Admin/class-okf-menu.php:115
 msgid "Conditional logic"
 msgstr "Bedingte Logik"
 
+#: includes/Admin/class-okf-menu.php:116
 msgid "Add condition"
 msgstr "Bedingung hinzufügen"
 
+#: includes/Admin/class-okf-menu.php:117
 msgid "Show only if"
 msgstr "Nur anzeigen, wenn"
 
+#: includes/Admin/class-okf-menu.php:118
 msgid "equals"
 msgstr "ist gleich"
 
+#: includes/Admin/class-okf-menu.php:119
 msgid "not equals"
 msgstr "ist ungleich"
 
+#: includes/Admin/class-okf-menu.php:120
 msgid "contains"
 msgstr "enthält"
 
+#: includes/Admin/class-okf-menu.php:121
 msgid "is empty"
 msgstr "ist leer"
 
+#: includes/Admin/class-okf-menu.php:122
 msgid "is not empty"
 msgstr "ist nicht leer"
 
+#: includes/Admin/class-okf-menu.php:123
 msgid "Value"
 msgstr "Wert"
 
+#: includes/Admin/class-okf-menu.php:124
 msgid "— field —"
 msgstr "— Feld —"
 
+#: includes/Admin/class-okf-menu.php:125
+#: includes/Admin/views/form-edit.php:40
+#: includes/Integrations/class-okf-shortcode.php:47
 msgid "Preview"
 msgstr "Vorschau"
 
+#: includes/Admin/class-okf-menu.php:126
 msgid "Live preview — interactive, but submissions are disabled."
 msgstr "Live-Vorschau — interaktiv, aber ohne echte Einsendungen."
 
+#: includes/Admin/class-okf-menu.php:131
 msgid "Label"
 msgstr "Beschriftung"
 
+#: includes/Admin/class-okf-menu.php:132
 msgid "Field name (key)"
 msgstr "Feldname (Schlüssel)"
 
+#: includes/Admin/class-okf-menu.php:133
 msgid "Required"
 msgstr "Pflichtfeld"
 
+#: includes/Admin/class-okf-menu.php:134
 msgid "Placeholder"
 msgstr "Platzhalter"
 
+#: includes/Admin/class-okf-menu.php:135
 msgid "Help text"
 msgstr "Hilfetext"
 
+#: includes/Admin/class-okf-menu.php:136
 msgid "Width"
 msgstr "Breite"
 
+#: includes/Admin/class-okf-menu.php:137
 msgid "Options (one per line)"
 msgstr "Optionen (eine pro Zeile)"
 
+#: includes/Admin/class-okf-menu.php:138
 msgid "Min"
 msgstr "Min"
 
+#: includes/Admin/class-okf-menu.php:139
 msgid "Max"
 msgstr "Max"
 
+#: includes/Admin/class-okf-menu.php:140
 msgid "Step"
 msgstr "Schrittweite"
 
+#: includes/Admin/class-okf-menu.php:141
 msgid "Rows"
 msgstr "Zeilen"
 
+#: includes/Admin/class-okf-menu.php:142
 msgid "Heading level"
 msgstr "Überschriften-Ebene"
 
+#: includes/Admin/class-okf-menu.php:143
 msgid "Content"
 msgstr "Inhalt"
 
+#: includes/Admin/class-okf-menu.php:144
 msgid "Image URL"
 msgstr "Bild-URL"
 
+#: includes/Admin/class-okf-menu.php:145
 msgid "Alt text"
 msgstr "Alt-Text"
 
+#: includes/Admin/class-okf-menu.php:146
 msgid "Accepted file types"
 msgstr "Erlaubte Dateitypen"
 
+#: includes/Admin/class-okf-menu.php:147
 msgid "Multiple files"
 msgstr "Mehrere Dateien"
 
+#: includes/Admin/class-okf-menu.php:148
 msgid "Checkbox text"
 msgstr "Checkbox-Text"
 
+#: includes/Admin/class-okf-menu.php:149
 msgid "Default value"
 msgstr "Standardwert"
 
+#: includes/Admin/class-okf-menu.php:150
 msgid "Full"
 msgstr "Ganze Breite"
 
+#: includes/Admin/class-okf-menu.php:151
 msgid "Half"
 msgstr "Halb"
 
+#: includes/Admin/class-okf-menu.php:152
 msgid "Third"
 msgstr "Drittel"
 
+#: includes/Admin/class-okf-menu.php:256
 msgid "Thank you"
 msgstr "Danke"
 
+#: includes/Admin/class-okf-menu.php:261
 msgid "Thank you for your message!"
 msgstr "Vielen Dank für Ihre Nachricht!"
 
+#: includes/Admin/class-okf-menu.php:308
+#: includes/Admin/views/dashboard.php:71
+#: includes/Admin/views/entries.php:102
+#: includes/Mail/class-okf-mailer.php:61
 msgid "Form"
 msgstr "Formular"
 
+#: includes/Admin/views/dashboard.php:27
 msgid "Forms, submissions and mail delivery at a glance."
 msgstr "Formulare, Einsendungen und Mail-Versand im Überblick."
 
+#: includes/Admin/views/dashboard.php:35
 msgid "created forms"
 msgstr "angelegte Formulare"
 
+#: includes/Admin/views/dashboard.php:37
 msgid "Manage"
 msgstr "Verwalten"
 
+#: includes/Admin/views/dashboard.php:44
 msgid "today"
 msgstr "heute"
 
+#: includes/Admin/views/dashboard.php:45
 msgid "unread entries"
 msgstr "ungelesene Einträge"
 
+#: includes/Admin/views/dashboard.php:46
 msgid "Open entries"
 msgstr "Offene Einträge"
 
+#: includes/Admin/views/dashboard.php:50
 msgid "Mail"
 msgstr "Mail"
 
+#. translators: %s: transport name
+#: includes/Admin/views/dashboard.php:56
+#, php-format
 msgid "logged mails — transport: %s"
 msgstr "geloggte Mails — Transport: %s"
 
+#: includes/Admin/views/dashboard.php:61
 msgid "Mail settings"
 msgstr "Mail-Einstellungen"
 
+#: includes/Admin/views/dashboard.php:65
 msgid "Latest submissions"
 msgstr "Letzte Einsendungen"
 
+#: includes/Admin/views/dashboard.php:67
 msgid "No submissions yet."
 msgstr "Noch keine Einsendungen."
 
+#: includes/Admin/views/dashboard.php:72
+#: includes/Admin/views/entries.php:104
+#: includes/Admin/views/settings-mail.php:90
 msgid "Status"
 msgstr "Status"
 
+#: includes/Admin/views/dashboard.php:73
+#: includes/Admin/views/entries.php:52
+#: includes/Admin/views/entries.php:105
+#: includes/Admin/views/settings-mail.php:90
+#: includes/Domain/FieldTypes/class-okf-date-types.php:14
 msgid "Date"
 msgstr "Datum"
 
+#: includes/Admin/views/entries.php:22
 msgid "Entry not found."
 msgstr "Eintrag nicht gefunden."
 
+#. translators: %1$d entry number, %2$s form title
+#: includes/Admin/views/entries.php:33
+#, php-format
 msgid "Entry #%1$d — %2$s"
 msgstr "Eintrag #%1$d — %2$s"
 
+#: includes/Admin/views/entries.php:35
 msgid "Back to entries"
 msgstr "Zurück zu den Einträgen"
 
+#: includes/Admin/views/entries.php:57
 msgid "Mark new"
 msgstr "Als neu markieren"
 
+#: includes/Admin/views/entries.php:57
 msgid "Mark read"
 msgstr "Als gelesen markieren"
 
+#: includes/Admin/views/entries.php:57
 msgid "Archive"
 msgstr "Archivieren"
 
+#: includes/Admin/views/entries.php:60
 msgid "Delete this entry?"
 msgstr "Diesen Eintrag löschen?"
 
+#: includes/Admin/views/entries.php:78
 msgid "All form submissions."
 msgstr "Alle Formular-Einsendungen."
 
+#: includes/Admin/views/entries.php:82
 msgid "Entry deleted."
 msgstr "Eintrag gelöscht."
 
+#: includes/Admin/views/entries.php:89
 msgid "All forms"
 msgstr "Alle Formulare"
 
+#: includes/Admin/views/entries.php:94
 msgid "Filter"
 msgstr "Filter"
 
+#: includes/Admin/views/entries.php:98
 msgid "No entries."
 msgstr "Keine Einträge."
 
+#: includes/Admin/views/entries.php:103
 msgid "Summary"
 msgstr "Zusammenfassung"
 
+#: includes/Admin/views/form-edit.php:17
 msgid "Form saved."
 msgstr "Formular gespeichert."
 
+#: includes/Admin/views/form-edit.php:21
 msgid "Page created:"
 msgstr "Seite erstellt:"
 
+#: includes/Admin/views/form-edit.php:23
 msgid "Edit page"
 msgstr "Seite bearbeiten"
 
+#: includes/Admin/views/form-edit.php:34
+#: includes/Admin/views/forms.php:45
 msgid "Title"
 msgstr "Titel"
 
+#: includes/Admin/views/form-edit.php:35
 msgid "Form title"
 msgstr "Formulartitel"
 
+#: includes/Admin/views/form-edit.php:36
 msgid "Save form"
 msgstr "Formular speichern"
 
+#: includes/Admin/views/form-edit.php:37
 msgid "Save as template"
 msgstr "Als Vorlage speichern"
 
+#: includes/Admin/views/form-edit.php:38
 msgid "Create page"
 msgstr "Seite erstellen"
 
+#: includes/Admin/views/form-edit.php:41
 msgid "Click to copy"
 msgstr "Klicken zum Kopieren"
 
+#: includes/Admin/views/form-edit.php:47
 msgid "The form editor requires JavaScript."
 msgstr "Der Formular-Editor benötigt JavaScript."
 
+#: includes/Admin/views/forms.php:18
 msgid "All forms. Embed via shortcode [okf_form id=\"…\"] or the Gutenberg block."
 msgstr "Alle Formulare. Einbindung per Shortcode [okf_form id=\"…\"] oder Gutenberg-Block."
 
+#: includes/Admin/views/forms.php:23
 msgid "Form deleted."
 msgstr "Formular gelöscht."
 
+#: includes/Admin/views/forms.php:26
 msgid "Template saved."
 msgstr "Vorlage gespeichert."
 
+#: includes/Admin/views/forms.php:29
+#: includes/Admin/views/templates.php:15
 msgid "Template deleted."
 msgstr "Vorlage gelöscht."
 
+#: includes/Admin/views/forms.php:34
 msgid "Start from a template:"
 msgstr "Aus Vorlage starten:"
 
+#: includes/Admin/views/forms.php:35
 msgid "Choose template"
 msgstr "Vorlage wählen"
 
+#: includes/Admin/views/forms.php:41
 msgid "No forms yet. Create your first form."
 msgstr "Noch keine Formulare. Erstes Formular anlegen."
 
+#: includes/Admin/views/forms.php:48
 msgid "Shortcode"
 msgstr "Shortcode"
 
+#: includes/Admin/views/forms.php:59
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: includes/Admin/views/forms.php:60
 msgid "Delete form including all entries?"
 msgstr "Formular inkl. aller Einträge löschen?"
 
+#: includes/Admin/views/page.php:27
 msgid "Form builder: multi-page forms, mail delivery, entries and file uploads."
 msgstr "Formular-Builder: Mehrseiten-Formulare, Mail-Versand, Einträge und Datei-Uploads."
 
+#: includes/Admin/views/settings-daten.php:15
 msgid "Data & uninstall"
 msgstr "Daten & Deinstallation"
 
+#: includes/Admin/views/settings-daten.php:22
 msgid "Delete data on uninstall"
 msgstr "Daten bei Deinstallation löschen"
 
+#: includes/Admin/views/settings-daten.php:24
 msgid "Remove forms, entries, mail log and settings when the plugin is deleted"
 msgstr "Formulare, Einträge, Mail-Log und Einstellungen beim Löschen des Plugins entfernen"
 
+#: includes/Admin/views/settings-daten.php:25
 msgid "Off by default — data is kept on uninstall."
 msgstr "Standardmäßig aus — Daten bleiben bei Deinstallation erhalten."
 
+#: includes/Admin/views/settings-daten.php:29
+#: includes/Admin/views/settings-datenschutz.php:33
+#: includes/Admin/views/settings-mail.php:73
+#: includes/Admin/views/settings-uploads.php:33
 msgid "Save"
 msgstr "Speichern"
 
+#: includes/Admin/views/settings-datenschutz.php:15
+#: includes/Admin/views/settings.php:18
+#: includes/Domain/class-okf-templates.php:43
 msgid "Privacy"
 msgstr "Datenschutz"
 
+#: includes/Admin/views/settings-datenschutz.php:22
 msgid "Store IP address"
 msgstr "IP-Adresse speichern"
 
+#: includes/Admin/views/settings-datenschutz.php:24
 msgid "Save the sender IP with each entry"
 msgstr "Absender-IP mit jedem Eintrag speichern"
 
+#: includes/Admin/views/settings-datenschutz.php:25
 msgid "Off by default — enable only if legally required."
 msgstr "Standardmäßig aus — nur aktivieren, wenn rechtlich nötig."
 
+#: includes/Admin/views/settings-datenschutz.php:29
 msgid "Store user agent"
 msgstr "User-Agent speichern"
 
+#: includes/Admin/views/settings-datenschutz.php:30
 msgid "Save the browser user agent with each entry"
 msgstr "Browser-User-Agent mit jedem Eintrag speichern"
 
+#: includes/Admin/views/settings-mail.php:22
 msgid "Test mail:"
 msgstr "Testmail:"
 
+#. translators: %s: recipient
+#: includes/Admin/views/settings-mail.php:23
+#, php-format
 msgid "sent to %s"
 msgstr "gesendet an %s"
 
+#. translators: %s: recipient
+#: includes/Admin/views/settings-mail.php:23
 msgid "failed — see mail log"
 msgstr "fehlgeschlagen — siehe Mail-Log"
 
+#: includes/Admin/views/settings-mail.php:29
 msgid "Mail delivery"
 msgstr "Mail-Versand"
 
+#: includes/Admin/views/settings-mail.php:36
 msgid "Transport"
 msgstr "Transport"
 
+#: includes/Admin/views/settings-mail.php:43
 msgid "From address"
 msgstr "Absender-Adresse"
 
+#: includes/Admin/views/settings-mail.php:46
 msgid "From name"
 msgstr "Absender-Name"
 
+#: includes/Admin/views/settings-mail.php:50
 msgid "Reply-To"
 msgstr "Antwort-an"
 
+#: includes/Admin/views/settings-mail.php:54
 msgid "SMTP server"
 msgstr "SMTP-Server"
 
+#: includes/Admin/views/settings-mail.php:61
 msgid "None"
 msgstr "Keine"
 
+#: includes/Admin/views/settings-mail.php:66
 msgid "SMTP auth"
 msgstr "SMTP-Auth"
 
+#: includes/Admin/views/settings-mail.php:68
 msgid "Username"
 msgstr "Benutzername"
 
+#: includes/Admin/views/settings-mail.php:69
+#: includes/Domain/FieldTypes/class-okf-text-types.php:134
 msgid "Password"
 msgstr "Passwort"
 
+#: includes/Admin/views/settings-mail.php:80
 msgid "Send test mail"
 msgstr "Testmail senden"
 
+#: includes/Admin/views/settings-mail.php:85
 msgid "Mail log"
 msgstr "Mail-Log"
 
+#: includes/Admin/views/settings-mail.php:87
 msgid "No mails logged yet."
 msgstr "Noch keine Mails geloggt."
 
+#: includes/Admin/views/settings-mail.php:90
 msgid "Type"
 msgstr "Typ"
 
+#: includes/Admin/views/settings-mail.php:90
 msgid "To"
 msgstr "An"
 
+#: includes/Admin/views/settings-mail.php:90
+#: includes/Domain/class-okf-templates.php:41
 msgid "Subject"
 msgstr "Betreff"
 
+#: includes/Admin/views/settings-uploads.php:15
 msgid "File uploads"
 msgstr "Datei-Uploads"
 
+#: includes/Admin/views/settings-uploads.php:22
 msgid "Max. file size (MB)"
 msgstr "Max. Dateigröße (MB)"
 
+#: includes/Admin/views/settings-uploads.php:26
 msgid "Allowed extensions"
 msgstr "Erlaubte Dateiendungen"
 
+#: includes/Admin/views/settings-uploads.php:29
 msgid "Comma-separated, without dots: jpg,png,pdf"
 msgstr "Kommagetrennt, ohne Punkt: jpg,png,pdf"
 
+#: includes/Admin/views/settings.php:11
 msgid "Delivery"
 msgstr "Versand"
 
+#: includes/Admin/views/settings.php:12
 msgid "System"
 msgstr "System"
 
+#: includes/Admin/views/settings.php:16
 msgid "Mail & SMTP"
 msgstr "Mail & SMTP"
 
+#: includes/Admin/views/settings.php:17
 msgid "Uploads"
 msgstr "Uploads"
 
+#: includes/Admin/views/settings.php:19
 msgid "Data"
 msgstr "Daten"
 
+#: includes/Admin/views/settings.php:42
 msgid "Mail delivery, uploads, privacy and data."
 msgstr "Mail-Versand, Uploads, Datenschutz und Daten."
 
+#: includes/Admin/views/settings.php:46
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
+#: includes/Admin/views/settings.php:50
 msgid "Settings sections"
 msgstr "Einstellungs-Bereiche"
 
+#: includes/Admin/views/templates.php:12
 msgid "Start a new form from a template. Save your own templates in the editor via \"Save as template\"."
 msgstr "Neues Formular aus Vorlage starten. Eigene Vorlagen im Editor über „Als Vorlage speichern\" anlegen."
 
+#: includes/Admin/views/templates.php:27
 msgid "custom"
 msgstr "eigene"
 
+#. translators: %d: number of fields
+#: includes/Admin/views/templates.php:33
+#, php-format
 msgid "%d field"
 msgid_plural "%d fields"
 msgstr[0] "%d Feld"
 msgstr[1] "%d Felder"
 
+#: includes/Admin/views/templates.php:46
 msgid "Form title…"
 msgstr "Formulartitel…"
 
+#: includes/Admin/views/templates.php:47
 msgid "Create form"
 msgstr "Formular erstellen"
 
+#: includes/Admin/views/templates.php:51
 msgid "Delete template?"
 msgstr "Vorlage löschen?"
 
+#: includes/Domain/class-okf-abstract-field-type.php:71
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:129
+#: includes/Domain/FieldTypes/class-okf-file-type.php:47
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
 
+#: includes/Domain/class-okf-form-schema.php:42
 msgid "Submit"
 msgstr "Absenden"
 
+#: includes/Domain/class-okf-form-schema.php:43
 msgid "Thank you! Your submission was received."
 msgstr "Danke! Ihre Nachricht wurde empfangen."
 
+#: includes/Domain/class-okf-templates.php:28
 msgid "Thanks for your message"
 msgstr "Danke für Ihre Nachricht"
 
+#: includes/Domain/class-okf-templates.php:37
 msgid "Contact form"
 msgstr "Kontaktformular"
 
+#: includes/Domain/class-okf-templates.php:39
+#: includes/Domain/class-okf-templates.php:49
 msgid "Name"
 msgstr "Name"
 
+#: includes/Domain/class-okf-templates.php:40
+#: includes/Domain/class-okf-templates.php:50
+#: includes/Domain/FieldTypes/class-okf-text-types.php:45
 msgid "E-Mail"
 msgstr "E-Mail"
 
+#: includes/Domain/class-okf-templates.php:42
 msgid "Message"
 msgstr "Nachricht"
 
+#: includes/Domain/class-okf-templates.php:43
 msgid "I accept the privacy policy."
 msgstr "Ich akzeptiere die Datenschutzerklärung."
 
+#: includes/Domain/class-okf-templates.php:47
 msgid "Event registration"
 msgstr "Veranstaltungs-Anmeldung"
 
+#: includes/Domain/class-okf-templates.php:51
 msgid "Participants"
 msgstr "Teilnehmer"
 
+#: includes/Domain/class-okf-templates.php:52
 msgid "Notes"
 msgstr "Anmerkungen"
 
+#: includes/Domain/class-okf-templates.php:56
 msgid "Feedback"
 msgstr "Feedback"
 
+#: includes/Domain/class-okf-templates.php:58
 msgid "How satisfied are you?"
 msgstr "Wie zufrieden sind Sie?"
 
+#: includes/Domain/class-okf-templates.php:59
 msgid "What did you like?"
 msgstr "Was hat Ihnen gefallen?"
 
+#: includes/Domain/class-okf-templates.php:60
 msgid "What could we improve?"
 msgstr "Was können wir verbessern?"
 
+#: includes/Domain/class-okf-templates.php:61
 msgid "E-Mail (optional)"
 msgstr "E-Mail (optional)"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:34
 msgid "Select"
 msgstr "Auswahl"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:65
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:99
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:167
 msgid "Invalid selection."
 msgstr "Ungültige Auswahl."
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:73
 msgid "Radio"
 msgstr "Radio"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:107
 msgid "Checkbox"
 msgstr "Checkbox"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:135
 msgid "No"
 msgstr "Nein"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:135
 msgid "Yes"
 msgstr "Ja"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:141
 msgid "Checkboxes"
 msgstr "Checkboxen"
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:163
 msgid "Please select at least one option."
 msgstr "Bitte mindestens eine Option auswählen."
 
+#: includes/Domain/FieldTypes/class-okf-choice-types.php:175
 msgid "Consent"
 msgstr "Einwilligung"
 
+#: includes/Domain/FieldTypes/class-okf-date-types.php:42
 msgid "Please enter a valid date."
 msgstr "Bitte ein gültiges Datum eingeben."
 
+#: includes/Domain/FieldTypes/class-okf-date-types.php:54
 msgid "Date & time"
 msgstr "Datum & Uhrzeit"
 
+#: includes/Domain/FieldTypes/class-okf-file-type.php:16
 msgid "File upload"
 msgstr "Datei-Upload"
 
+#: includes/Domain/FieldTypes/class-okf-layout-types.php:22
 msgid "Heading"
 msgstr "Überschrift"
 
+#: includes/Domain/FieldTypes/class-okf-layout-types.php:36
 msgid "Paragraph"
 msgstr "Absatz"
 
+#: includes/Domain/FieldTypes/class-okf-layout-types.php:47
 msgid "Divider"
 msgstr "Trennlinie"
 
+#: includes/Domain/FieldTypes/class-okf-layout-types.php:58
 msgid "HTML"
 msgstr "HTML"
 
+#: includes/Domain/FieldTypes/class-okf-layout-types.php:69
 msgid "Image"
 msgstr "Bild"
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:14
 msgid "Text"
 msgstr "Text"
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:55
 msgid "Please enter a valid email address."
 msgstr "Bitte eine gültige E-Mail-Adresse eingeben."
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:63
 msgid "Phone"
 msgstr "Telefon"
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:70
 msgid "URL"
 msgstr "URL"
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:80
 msgid "Please enter a valid URL."
 msgstr "Bitte eine gültige URL eingeben."
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:88
 msgid "Number"
 msgstr "Zahl"
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:119
 msgid "Please enter a number."
 msgstr "Bitte eine Zahl eingeben."
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:123
 msgid "Value is too small."
 msgstr "Wert ist zu klein."
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:126
 msgid "Value is too large."
 msgstr "Wert ist zu groß."
 
+#: includes/Domain/FieldTypes/class-okf-text-types.php:141
 msgid "Hidden field"
 msgstr "Verstecktes Feld"
 
+#: includes/Domain/FieldTypes/class-okf-textarea-type.php:14
 msgid "Textarea"
 msgstr "Textbereich"
 
+#: includes/Integrations/class-okf-shortcode.php:39
 msgid "Form not found."
 msgstr "Formular nicht gefunden."
 
+#. translators: %d: form id
+#: includes/Integrations/class-okf-shortcode.php:52
+#, php-format
 msgid "Form #%d — saved version. Submissions create real entries and mails."
 msgstr "Formular #%d — gespeicherter Stand. Einsendungen erzeugen echte Einträge und Mails."
 
+#: includes/Integrations/class-okf-shortcode.php:74
 msgid "oikode-forms: Form not found."
 msgstr "oikode-forms: Formular nicht gefunden."
 
+#: includes/Mail/class-okf-mailer.php:34
 msgid "We received your submission"
 msgstr "Wir haben Ihre Nachricht erhalten"
 
+#: includes/Mail/class-okf-mailer.php:137
 msgid "wp_mail returned false"
 msgstr "wp_mail gab false zurück"
 
+#: includes/Mail/class-okf-mailer.php:160
 msgid "This is a test mail from oikode-forms."
 msgstr "Dies ist eine Testmail von oikode-forms."
 
+#: includes/Rendering/class-okf-form-renderer.php:34
 msgid "Leave this field empty"
 msgstr "Dieses Feld bitte leer lassen"
 
+#: includes/Rendering/class-okf-form-renderer.php:45
+#, php-format
 msgid "Step %d"
 msgstr "Schritt %d"
 
+#: includes/Rendering/class-okf-form-renderer.php:67
 msgid "Back"
 msgstr "Zurück"
 
+#: includes/Rendering/class-okf-form-renderer.php:68
 msgid "Next"
 msgstr "Weiter"
 
+#: includes/Storage/class-okf-form-repository.php:65
 msgid "Untitled form"
 msgstr "Unbenanntes Formular"
 
+#: includes/Submission/class-okf-file-upload.php:46
 msgid "Upload failed."
 msgstr "Upload fehlgeschlagen."
 
+#: includes/Submission/class-okf-file-upload.php:49
 msgid "File is too large."
 msgstr "Datei ist zu groß."
 
+#: includes/Submission/class-okf-file-upload.php:53
 msgid "File type not allowed."
 msgstr "Dateityp nicht erlaubt."
 
+#: includes/Submission/class-okf-file-upload.php:58
 msgid "Could not store the file."
 msgstr "Datei konnte nicht gespeichert werden."
 
+#: includes/Submission/class-okf-spam-guard.php:17
 msgid "Submission rejected."
 msgstr "Einsendung abgelehnt."
 
+#: includes/Submission/class-okf-spam-guard.php:21
 msgid "Submission was too fast. Please try again."
 msgstr "Einsendung war zu schnell. Bitte erneut versuchen."
 
+#: includes/Submission/class-okf-submission-handler.php:35
 msgid "Security check failed. Please reload the page."
 msgstr "Sicherheitsprüfung fehlgeschlagen. Bitte Seite neu laden."
 
+#: includes/Submission/class-okf-submission-handler.php:69
 msgid "Please check the highlighted fields."
 msgstr "Bitte die markierten Felder prüfen."
 
+#: block-feedback/index.js:10
 msgid "Beliebiges Formular (per Token)"
 msgstr "Beliebiges Formular (per Token)"
 
+#: block-feedback/index.js:20
 msgid "Formular einschränken (optional)"
 msgstr "Formular einschränken (optional)"
 
+#: block-feedback/index.js:29
 msgid "Überschrift (optional)"
 msgstr "Überschrift (optional)"
 
+#: block-feedback/index.js:37
 msgid "Rendert die Eingaben des Absenders (Tabelle/Liste lt. Form-Einstellung). Nur sichtbar nach einer Einsendung."
 msgstr "Rendert die Eingaben des Absenders (Tabelle/Liste lt. Form-Einstellung). Nur sichtbar nach einer Einsendung."
 
+#: block/index.js:9
 msgid "Form wählen…"
 msgstr "Form wählen…"
 
+#: block/index.js:19
 msgid "Formular"
 msgstr "Formular"
 
+#: block/index.js:27
 msgid "Bitte ein Formular auswählen."
 msgstr "Bitte ein Formular auswählen."
 
+#: block-feedback/block.json
+msgctxt "block title"
 msgid "Oikode Form Feedback"
-msgstr "Oikode Form Feedback"
+msgstr "Oikode-Formular-Feedback"
 
+#: block-feedback/block.json
+msgctxt "block description"
 msgid "Zeigt auf einer Danke-/Feedback-Seite die Zusammenfassung der letzten Formular-Einsendung an."
 msgstr "Zeigt auf einer Danke-/Feedback-Seite die Zusammenfassung der letzten Formular-Einsendung an."
 
+#: block/block.json
+msgctxt "block title"
 msgid "Oikode Form"
-msgstr "Oikode Form"
+msgstr "Oikode-Formular"
 
+#: block/block.json
+msgctxt "block description"
 msgid "Zeigt ein oikode-forms-Formular an."
 msgstr "Zeigt ein oikode-forms-Formular an."
-
