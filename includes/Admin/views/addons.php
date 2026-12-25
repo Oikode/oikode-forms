@@ -60,6 +60,7 @@ $okf_row = function ( string $key, array $a ) use ( $ad ) {
 		<tbody>
 		<?php foreach ( Addons::FAMILY as $key => $a ) :
 			if ( ! empty( $a['self'] ) ) { continue; }
+			if ( isset( $a['listed'] ) && ! $a['listed'] && 'missing' === Addons::instance()->status( $key ) ) { continue; }
 			$okf_row( $key, $a );
 		endforeach; ?>
 		</tbody>

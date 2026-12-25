@@ -35,10 +35,11 @@ final class Addons {
 			'desc'  => 'ChurchTools-Integration: Termine, Kalender, Gruppen – Blöcke, Shortcodes, REST.',
 		],
 		'oikode-youtube' => [
-			'file'  => 'oikode-youtube/oikode-youtube.php',
-			'title' => 'Oikode YouTube',
-			'zip'   => 'https://github.com/Oikode/oikode-youtube/releases/latest/download/oikode-youtube.zip',
-			'desc'  => 'YouTube-Kanal/-Playlist einbinden: Videos, Livestream-Status, Gutenberg-Block.',
+			'file'   => 'oikode-youtube/oikode-youtube.php',
+			'title'  => 'Oikode YouTube',
+			'zip'    => 'https://github.com/Oikode/oikode-youtube/releases/latest/download/oikode-youtube.zip',
+			'desc'   => 'YouTube-Kanal/-Playlist einbinden: Videos, Livestream-Status, Gutenberg-Block.',
+			'listed' => false,
 		],
 		'oikode-forms' => [
 			'file'  => 'oikode-forms/oikode-forms.php',
