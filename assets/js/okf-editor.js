@@ -115,7 +115,7 @@
 		// Settings-Modal aktualisieren bzw. schließen, wenn das Feld weg ist.
 		if ( 'fields' !== ui.tab || ! ui.selected || ! fieldById( ui.selected ) ) {
 			closeInspector();
-		} else {
+		} else if ( inspModal ) {
 			showInspector();
 		}
 		root.appendChild( body );
@@ -347,7 +347,8 @@
 			[ 'dashicons-arrow-up-alt2',   T.moveUp || 'Up',          function () { moveField( c, f, -1 ); } ],
 			[ 'dashicons-arrow-down-alt2', T.moveDown || 'Down',      function () { moveField( c, f, 1 ); } ],
 			[ 'dashicons-admin-page',      T.duplicate || 'Duplicate', function () { duplicateField( c, f ); } ],
-			[ 'dashicons-trash',           T.delete || 'Delete',      function () { removeField( c, f.id ); } ]
+			[ 'dashicons-trash',           T.delete || 'Delete',      function () { removeField( c, f.id ); } ],
+			[ 'dashicons-admin-generic',   T.inspector || 'Settings', function () { showInspector(); } ]
 		].forEach( function ( def ) {
 			var btn = el( 'button', 'okf-ed-tool', '<span class="dashicons ' + def[ 0 ] + '"></span>' );
 			btn.type = 'button';
@@ -479,7 +480,7 @@
 				if ( f && c ) { n.appendChild( buildTools( c, f ) ); }
 			}
 		} );
-		showInspector();
+		closeInspector();
 	}
 
 	/* ---- Settings-Modal (Feld-Settings als Popup statt Sidebar) ---- */
