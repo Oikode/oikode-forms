@@ -722,3 +722,48 @@ msgstr "Delete selected forms including all entries?"
 msgid "%d items processed."
 msgstr "%d items processed."
 
+msgid "Addons"
+msgstr "Addons"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Installed, inactive"
+msgstr "Installed, inactive"
+
+msgid "Not installed"
+msgstr "Not installed"
+
+msgid "Integrations"
+msgstr "Integrations"
+
+msgid "Install &amp; activate"
+msgstr "Install &amp; activate"
+
+msgid "Activate"
+msgstr "Activate"
+
+msgid "Deactivate"
+msgstr "Deactivate"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Really delete %s?"
+msgstr "Really delete %s?"
+
+msgid "Invalid request."
+msgstr "Invalid request."
+
+msgid "No permission."
+msgstr "No permission."
+
+msgid "Installation failed – please upload the release ZIP manually via Plugins → Add New → “Upload Plugin”."
+msgstr "Installation failed – please upload the release ZIP manually via Plugins → Add New → “Upload Plugin”."
+
+msgid "Field type “Newsletter”: opt-in subscription inside any form (double opt-in)."
+msgstr "Field type “Newsletter”: opt-in subscription inside any form (double opt-in)."
+
+msgid "Newsletter group selectable per field; subscription on submit via the newsletter API."
+msgstr "Newsletter group selectable per field; subscription on submit via the newsletter API."
+

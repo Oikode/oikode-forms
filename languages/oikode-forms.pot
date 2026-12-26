@@ -1026,3 +1026,48 @@ msgstr ""
 msgid "%d items processed."
 msgstr ""
 
+msgid "Addons"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Installed, inactive"
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Integrations"
+msgstr ""
+
+msgid "Install &amp; activate"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "GitHub"
+msgstr ""
+
+msgid "Really delete %s?"
+msgstr ""
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "No permission."
+msgstr ""
+
+msgid "Installation failed – please upload the release ZIP manually via Plugins → Add New → “Upload Plugin”."
+msgstr ""
+
+msgid "Field type “Newsletter”: opt-in subscription inside any form (double opt-in)."
+msgstr ""
+
+msgid "Newsletter group selectable per field; subscription on submit via the newsletter API."
+msgstr ""
+

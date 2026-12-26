@@ -1024,3 +1024,48 @@ msgstr "Ausgewählte Formulare inklusive aller Einträge löschen?"
 msgid "%d items processed."
 msgstr "%d Einträge verarbeitet."
 
+msgid "Addons"
+msgstr "Addons"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Installed, inactive"
+msgstr "Installiert, inaktiv"
+
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+msgid "Integrations"
+msgstr "Integrationen"
+
+msgid "Install &amp; activate"
+msgstr "Installieren &amp; aktivieren"
+
+msgid "Activate"
+msgstr "Aktivieren"
+
+msgid "Deactivate"
+msgstr "Deaktivieren"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Really delete %s?"
+msgstr "%s wirklich löschen?"
+
+msgid "Invalid request."
+msgstr "Ungültige Anfrage."
+
+msgid "No permission."
+msgstr "Keine Berechtigung."
+
+msgid "Installation failed – please upload the release ZIP manually via Plugins → Add New → “Upload Plugin”."
+msgstr "Installation fehlgeschlagen – bitte das Release-ZIP manuell über Plugins → Installieren → „Plugin hochladen\" hochladen."
+
+msgid "Field type “Newsletter”: opt-in subscription inside any form (double opt-in)."
+msgstr "Feldtyp „Newsletter\": Opt-in-Anmeldung in jedem Formular (Double-Opt-in)."
+
+msgid "Newsletter group selectable per field; subscription on submit via the newsletter API."
+msgstr "Newsletter-Gruppe pro Feld wählbar; Anmeldung beim Absenden über die Newsletter-API."
+

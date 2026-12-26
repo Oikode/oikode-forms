@@ -41,6 +41,12 @@ final class Addons {
 			'desc'   => 'YouTube-Kanal/-Playlist einbinden: Videos, Livestream-Status, Gutenberg-Block.',
 			'listed' => false,
 		],
+		'oikode-newsletter' => [
+			'file'  => 'oikode-newsletter/oikode-newsletter.php',
+			'title' => 'Oikode Newsletter',
+			'zip'   => 'https://github.com/Oikode/oikode-newsletter/releases/latest/download/oikode-newsletter.zip',
+			'desc'  => 'Newsletter mit Kampagnen, Gruppen, Double-Opt-in und Öffnungs-/Klick-Tracking.',
+		],
 		'oikode-forms' => [
 			'file'  => 'oikode-forms/oikode-forms.php',
 			'title' => 'Oikode Forms',
@@ -52,6 +58,20 @@ final class Addons {
 		return match ( $key ) {
 			'elementor' => __( 'Elementor-Widgets „Oikode Form" und „Oikode Form Feedback" – gleiche Ausgabe wie der Shortcode/Block, direkt im Elementor-Editor.', 'oikode-forms' ),
 			default     => '',
+		};
+	}
+
+	/**
+	 * Integrationen, die dieses Familien-Plugin mit oikode-forms freischaltet.
+	 * Dokumentiert auf der Addons-Seite, welche Kombinationen Mehrwert bringen.
+	 */
+	public static function family_integrations( string $key ): array {
+		return match ( $key ) {
+			'oikode-newsletter' => [
+				__( 'Field type “Newsletter”: opt-in subscription inside any form (double opt-in).', 'oikode-forms' ),
+				__( 'Newsletter group selectable per field; subscription on submit via the newsletter API.', 'oikode-forms' ),
+			],
+			default             => [],
 		};
 	}
 
