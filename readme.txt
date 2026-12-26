@@ -3,12 +3,20 @@ Contributors: oikode
 Tags: forms, contact form, form builder, conditional logic
 Requires at least: 6.4
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.9.0
 License: GPLv3 or later
 
 Formular-Builder: Mehrseiten-Formulare, Conditional Logic, Mail-Versand (SMTP), Einträge, Vorlagen und Feedback-Seiten.
 
 == Changelog ==
+
+= 0.9.0 =
+* Massenaktionen mit Multiselect: Eintraege (gelesen/neu/archivieren/loeschen), Formulare (loeschen inkl. Eintraege)
+* Excel-Export der Eintraege (UTF-8 BOM, Semikolon, quotierte Zeilenumbrueche)
+* Mediathek-Anhaenge fuer Admin- und Bestaetigungsmails
+* Einheitlicher Seitenkopf: Plugin-Titel + Seitentitel im Hero, doppelte Header entfernt
+* Addons und „Oikode Plugins" (Familie mit Integrations-Uebersicht) als getrennte Menueseiten
+* Menue-Reihenfolge vereinheitlicht (… → Migration → Einstellungen → Addons → Oikode Plugins)
 
 = 0.2.0 =
 * Editor: avn-Layout (Canvas links, Sidebar rechts mit Accordion-Palette), Settings via Zahnrad-Modal, Desktop/Mail/Mobile-Ansichten, schwebende Feld-Toolbar
