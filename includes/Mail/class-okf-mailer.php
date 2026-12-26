@@ -23,7 +23,7 @@ final class Mailer {
 			$to      = self::route_recipient( $mail, $values ) ?: self::resolve_to( $mail['notification_to'], $values ) ?: get_option( 'admin_email' );
 			$subject = self::placeholders( $mail['notification_subject'] ?: sprintf( '[%s] %s', wp_parse_url( home_url(), PHP_URL_HOST ), $form['title'] ), $form, $values, $entry_id );
 			$body    = self::placeholders( $mail['notification_body'] ?: self::default_body( $form, $values ), $form, $values, $entry_id );
-			$attach  = self::paths( $files );
+			$attach  = array_merge( self::paths( $files ), self::media_paths( $mail['attachments'] ?? [] ) );
 			self::send( $form['id'], 'notification', $to, $subject, $body, $attach );
 		}
 
@@ -33,7 +33,7 @@ final class Mailer {
 			if ( $to && is_email( $to ) ) {
 				$subject = self::placeholders( $mail['confirm_subject'] ?: __( 'We received your submission', 'oikode-forms' ), $form, $values, $entry_id );
 				$body    = self::placeholders( $mail['confirm_body'] ?: $form['schema']['settings']['success_message'], $form, $values, $entry_id );
-				self::send( $form['id'], 'confirmation', $to, $subject, $body, [] );
+				self::send( $form['id'], 'confirmation', $to, $subject, $body, self::media_paths( $mail['confirm_attachments'] ?? [] ) );
 			}
 		}
 	}
@@ -86,6 +86,19 @@ final class Mailer {
 		}
 		$list = array_filter( array_map( 'trim', explode( ',', $to ) ), 'is_email' );
 		return implode( ',', $list );
+	}
+
+	/** Aus der Mediathek gewählte Anhänge ({id,name}[] oder id[]) → Pfade. */
+	private static function media_paths( array $attachments ): array {
+		$out = [];
+		foreach ( $attachments as $a ) {
+			$id    = is_array( $a ) ? absint( $a['id'] ?? 0 ) : absint( $a );
+			$path  = $id ? get_attached_file( $id ) : '';
+			if ( $path && file_exists( $path ) ) {
+				$out[] = $path;
+			}
+		}
+		return $out;
 	}
 
 	private static function paths( array $files ): array {

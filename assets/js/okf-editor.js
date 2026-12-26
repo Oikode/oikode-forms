@@ -793,6 +793,7 @@
 		notif.appendChild( textRow( m, 'notification_to', 'Empfänger (E-Mail oder {feldname})' ) );
 		notif.appendChild( textRow( m, 'notification_subject', 'Betreff' ) );
 		notif.appendChild( areaRow( m, 'notification_body', 'Text (leer = alle Felder)' ) );
+		notif.appendChild( attachRow( m, 'attachments' ) );
 		return notif;
 	}
 
@@ -859,6 +860,7 @@
 		conf.appendChild( propWrap2( 'An E-Mail-Feld', fs ) );
 		conf.appendChild( textRow( m, 'confirm_subject', 'Betreff' ) );
 		conf.appendChild( areaRow( m, 'confirm_body', 'Text ({name}, {topic}, …)' ) );
+		conf.appendChild( attachRow( m, 'confirm_attachments' ) );
 		return conf;
 	}
 
@@ -885,6 +887,44 @@
 		var i = el( 'textarea' ); i.rows = 5; i.value = obj[ key ] || '';
 		i.addEventListener( 'input', function () { obj[ key ] = i.value; } );
 		return propWrap2( label, i );
+	}
+	function attachRow( obj, key ) {
+		if ( ! Array.isArray( obj[ key ] ) ) { obj[ key ] = []; }
+		var wrap = el( 'div' );
+		var list = el( 'div', 'okf-ed-attach-list' );
+		var btn  = el( 'button', 'button button-secondary', 'Anhänge auswählen…' );
+		btn.type = 'button';
+		btn.style.marginTop = '6px';
+		function draw() {
+			list.innerHTML = '';
+			obj[ key ].forEach( function ( a, i ) {
+				var row = el( 'div', 'okf-ed-attach-row' );
+				row.appendChild( el( 'span', 'dashicons dashicons-media-default' ) );
+				row.appendChild( el( 'span', 'okf-ed-attach-name', esc( a.name || ( 'ID ' + a.id ) ) ) );
+				var rm = el( 'button', 'button-link-delete okf-ed-attach-rm', '×' );
+				rm.type = 'button';
+				rm.addEventListener( 'click', function () { obj[ key ].splice( i, 1 ); draw(); } );
+				row.appendChild( rm );
+				list.appendChild( row );
+			} );
+		}
+		btn.addEventListener( 'click', function () {
+			var frame = wp.media( { title: 'Anhänge auswählen', button: { text: 'Anhängen' }, multiple: true } );
+			frame.on( 'select', function () {
+				frame.state().get( 'selection' ).each( function ( a ) {
+					var j = a.toJSON();
+					if ( ! obj[ key ].some( function ( x ) { return x.id === j.id; } ) ) {
+						obj[ key ].push( { id: j.id, name: j.filename || j.title || ( 'ID ' + j.id ) } );
+					}
+				} );
+				draw();
+			} );
+			frame.open();
+		} );
+		draw();
+		wrap.appendChild( list );
+		wrap.appendChild( btn );
+		return propWrap2( 'Anhänge (aus Mediathek)', wrap );
 	}
 
 	/* ---- Als Vorlage speichern ---- */

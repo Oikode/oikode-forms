@@ -1787,3 +1787,9 @@ body[class*="_page_oikode-"] .error:not(.ok-wrap .error) {
 /* Spaltenlayout: Felder füllen die Zeile nicht mehr (grow:0) — Spalten sichtbar */
 .okf-ed-flist.lay-2 .okf-ed-field { flex: 0 1 calc(50% - 3px); }
 .okf-ed-flist.lay-3 .okf-ed-field { flex: 0 1 calc(33.333% - 5px); }
+
+/* Mail attachments picker */
+.okf-ed-attach-row { display: flex; align-items: center; gap: 6px; padding: 4px 8px; margin: 4px 0; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; font-size: 12px; }
+.okf-ed-attach-row .dashicons { color: #787c82; font-size: 16px; width: 16px; height: 16px; }
+.okf-ed-attach-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.okf-ed-attach-rm { color: #b32d2e; text-decoration: none; padding: 0 2px; }

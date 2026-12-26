@@ -82,6 +82,7 @@ final class Menu {
 		wp_enqueue_style( 'okf-admin', OKF_URL . 'assets/css/okf-admin.css', [], (string) filemtime( $css ) );
 
 		if ( self::SLUG_EDIT === $page ) {
+			wp_enqueue_media();
 			$js = OKF_DIR . 'assets/js/okf-editor.js';
 			wp_enqueue_script( 'okf-editor', OKF_URL . 'assets/js/okf-editor.js', [], (string) filemtime( $js ), true );
 			wp_enqueue_style( 'okf-frontend', OKF_URL . 'assets/css/okf-frontend.css', [], OKF_VERSION );
