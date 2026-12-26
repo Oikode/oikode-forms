@@ -72,11 +72,11 @@ final class Menu {
 		add_submenu_page( self::SLUG, __( 'New form', 'oikode-forms' ), __( 'New form', 'oikode-forms' ), 'manage_options', self::SLUG_EDIT, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Entries', 'oikode-forms' ), __( 'Entries', 'oikode-forms' ), 'manage_options', self::SLUG_ENTRIES, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Templates', 'oikode-forms' ), __( 'Templates', 'oikode-forms' ), 'manage_options', self::SLUG_TPLS, [ self::class, 'render' ] );
+		add_submenu_page( self::SLUG, __( 'Migration', 'oikode-forms' ), __( 'Migration', 'oikode-forms' ), 'manage_options', self::SLUG_MIGRATE, [ self::class, 'render' ] );
+		add_submenu_page( self::SLUG, __( 'Settings', 'oikode-forms' ), __( 'Settings', 'oikode-forms' ), 'manage_options', self::SLUG_SETTINGS, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Addons', 'oikode-forms' ), __( 'Addons', 'oikode-forms' ), 'manage_options', self::SLUG_ADDONS, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Oikode Plugins', 'oikode-forms' ), __( 'Oikode Plugins', 'oikode-forms' ), 'manage_options', self::SLUG_PLUGINS, [ self::class, 'render' ] );
 		Addons::instance()->run();
-		add_submenu_page( self::SLUG, __( 'Migration', 'oikode-forms' ), __( 'Migration', 'oikode-forms' ), 'manage_options', self::SLUG_MIGRATE, [ self::class, 'render' ] );
-		add_submenu_page( self::SLUG, __( 'Settings', 'oikode-forms' ), __( 'Settings', 'oikode-forms' ), 'manage_options', self::SLUG_SETTINGS, [ self::class, 'render' ] );
 	}
 
 	public static function assets(): void {
