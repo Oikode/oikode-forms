@@ -1069,3 +1069,12 @@ msgstr "Feldtyp „Newsletter\": Opt-in-Anmeldung in jedem Formular (Double-Opt-
 msgid "Newsletter group selectable per field; subscription on submit via the newsletter API."
 msgstr "Newsletter-Gruppe pro Feld wählbar; Anmeldung beim Absenden über die Newsletter-API."
 
+msgid "Oikode Plugins"
+msgstr "Oikode-Plugins"
+
+msgid "Optional extensions for oikode-forms."
+msgstr "Optionale Erweiterungen für oikode-forms."
+
+msgid "Other Oikode plugins – installable directly from GitHub releases. Integrations activate automatically once a plugin is installed and active."
+msgstr "Weitere Oikode-Plugins – direkt aus GitHub-Releases installierbar. Integrationen aktivieren sich automatisch, sobald ein Plugin installiert und aktiv ist."
+

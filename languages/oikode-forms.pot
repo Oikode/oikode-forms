@@ -1071,3 +1071,12 @@ msgstr ""
 msgid "Newsletter group selectable per field; subscription on submit via the newsletter API."
 msgstr ""
 
+msgid "Oikode Plugins"
+msgstr ""
+
+msgid "Optional extensions for oikode-forms."
+msgstr ""
+
+msgid "Other Oikode plugins – installable directly from GitHub releases. Integrations activate automatically once a plugin is installed and active."
+msgstr ""
+
