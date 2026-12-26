@@ -34,7 +34,7 @@
 	}
 	ensureContainerFields();
 
-	var ui = { tab: 'fields', page: 0, selected: null, groups: {} }; // selected = field id; groups: palette-Gruppe offen?
+	var ui = { tab: 'fields', page: 0, selected: null, viewport: 'desktop' }; // selected = field id
 	var dragCtx = null;
 
 	root.addEventListener( 'dragend', function () {
@@ -105,9 +105,11 @@
 		root.appendChild( renderTabs() );
 		var body = el( 'div', 'okf-ed-body' );
 		if ( ui.tab === 'fields' ) {
-			body.appendChild( renderPalette() );
 			body.appendChild( renderCanvas() );
-			body.appendChild( renderInspector() );
+			var side = el( 'aside', 'okf-ed-sidebar' );
+			side.appendChild( renderInspector() );
+			side.appendChild( renderPalette() );
+			body.appendChild( side );
 		} else {
 			body.appendChild( renderSettingsTab() );
 		}
@@ -129,30 +131,43 @@
 	/* ---- Palette ---- */
 
 	function renderPalette() {
-		var box = el( 'div', 'okf-ed-palette' );
+		var box = el( 'div', 'okf-ed-side-palette' );
 		var groups = { input: [], choice: [], layout: [] };
 		data.fieldTypes.forEach( function ( t ) { ( groups[ t.group ] || groups.input ).push( t ); } );
+		var first = true;
 		Object.keys( groups ).forEach( function ( g ) {
 			if ( ! groups[ g ].length ) { return; }
-			var open = !! ui.groups[ g ];
-			var head = el( 'div', 'okf-ed-pgroup' + ( open ? ' is-open' : '' ),
-				'<span class="dashicons dashicons-arrow-' + ( open ? 'down' : 'right' ) + '-alt2"></span>' + esc( g ) + ' <span class="okf-ed-pcount">' + groups[ g ].length + '</span>' );
-			head.addEventListener( 'click', function () { ui.groups[ g ] = ! ui.groups[ g ]; render(); } );
-			box.appendChild( head );
-			if ( ! open ) { return; }
+			var det = el( 'details', 'okf-ed-sec' );
+			if ( first ) { det.open = true; first = false; }
+			var sum = el( 'summary', '', esc( T[ 'group_' + g ] || g ) + ' <span class="okf-ed-pcount">' + groups[ g ].length + '</span>' );
+			det.appendChild( sum );
+			// Accordion: nur eine Sektion offen.
+			sum.addEventListener( 'click', function () {
+				setTimeout( function () {
+					if ( det.open ) {
+						box.querySelectorAll( 'details.okf-ed-sec' ).forEach( function ( d ) {
+							if ( d !== det ) { d.open = false; }
+						} );
+					}
+				} );
+			} );
+			var grid = el( 'div', 'okf-ed-tiles' );
 			groups[ g ].forEach( function ( t ) {
-				var item = el( 'div', 'okf-ed-pitem' );
+				var item = el( 'div', 'okf-ed-tile',
+					'<span class="dashicons ' + esc( t.icon ) + '"></span><span class="okf-ed-tile-label">' + esc( t.label ) + '</span>' );
 				item.draggable = true;
 				item.dataset.type = t.type;
-				item.innerHTML = '<span class="dashicons ' + esc( t.icon ) + '"></span><span>' + esc( t.label ) + '</span>';
+				item.title = t.label;
 				item.addEventListener( 'click', function () { addField( t.type ); } );
 				item.addEventListener( 'dragstart', function ( ev ) {
 					dragCtx = { kind: 'new', type: t.type, label: t.label };
 					ev.dataTransfer.setData( 'text/plain', 'okf:' + t.type );
 					ev.dataTransfer.effectAllowed = 'copy';
 				} );
-				box.appendChild( item );
+				grid.appendChild( item );
 			} );
+			det.appendChild( grid );
+			box.appendChild( det );
 		} );
 		return box;
 	}
@@ -160,7 +175,7 @@
 	/* ---- Canvas ---- */
 
 	function renderCanvas() {
-		var cv = el( 'div', 'okf-ed-canvas' );
+		var cv = el( 'div', 'okf-ed-canvas' + ( 'mobile' === ui.viewport ? ' is-mobile' : '' ) );
 
 		// Eigene Drags abfangen: verhindert, dass der Browser den
 		// text/plain-Payload ("okf:<type>") in Inputs einfügt.
@@ -194,6 +209,18 @@
 			render();
 		} );
 		ptabs.appendChild( add );
+
+		// Viewport-Umschalter (Desktop/Mobile-Breite der Feld-Vorschauen)
+		var vtools = el( 'span', 'okf-ed-vtools' );
+		[ 'desktop', 'mobile' ].forEach( function ( v ) {
+			var vb = el( 'button', 'okf-ed-mini' + ( ui.viewport === v ? ' is-active' : '' ),
+				'<span class="dashicons dashicons-' + ( 'desktop' === v ? 'desktop' : 'smartphone' ) + '"></span>' );
+			vb.type = 'button';
+			vb.title = T[ v ] || v;
+			vb.addEventListener( 'click', function () { ui.viewport = v; render(); } );
+			vtools.appendChild( vb );
+		} );
+		ptabs.appendChild( vtools );
 		cv.appendChild( ptabs );
 
 		var page = state.pages[ ui.page ];
@@ -300,6 +327,32 @@
 		return box;
 	}
 
+	function moveField( c, f, dir ) {
+		var i = c.fields.indexOf( f.id );
+		var j = i + dir;
+		if ( i === -1 || j < 0 || j >= c.fields.length ) { return; }
+		c.fields.splice( i, 1 );
+		c.fields.splice( j, 0, f.id );
+		render();
+	}
+
+	function buildTools( c, f ) {
+		var bar = el( 'div', 'okf-ed-tools' );
+		[
+			[ 'dashicons-arrow-up-alt2',   T.moveUp || 'Up',          function () { moveField( c, f, -1 ); } ],
+			[ 'dashicons-arrow-down-alt2', T.moveDown || 'Down',      function () { moveField( c, f, 1 ); } ],
+			[ 'dashicons-admin-page',      T.duplicate || 'Duplicate', function () { duplicateField( c, f ); } ],
+			[ 'dashicons-trash',           T.delete || 'Delete',      function () { removeField( c, f.id ); } ]
+		].forEach( function ( def ) {
+			var btn = el( 'button', 'okf-ed-tool', '<span class="dashicons ' + def[ 0 ] + '"></span>' );
+			btn.type = 'button';
+			btn.title = def[ 1 ];
+			btn.addEventListener( 'click', function ( ev ) { ev.stopPropagation(); def[ 2 ](); } );
+			bar.appendChild( btn );
+		} );
+		return bar;
+	}
+
 	function renderFieldItem( c, f ) {
 		var t = TYPES[ f.type ] || { label: f.type, icon: 'dashicons-admin-generic' };
 		var item = el( 'div', 'okf-ed-field okf-w-' + ( f.width || 'full' ) + ( ui.selected === f.id ? ' is-selected' : '' ) );
@@ -328,20 +381,12 @@
 		if ( f.required ) { head.appendChild( el( 'b', 'okf-req', '*' ) ); }
 		if ( f.conditions && f.conditions.length ) { head.appendChild( el( 'span', 'okf-ed-cond', '⚡' ) ).title = T.conds; }
 		head.appendChild( el( 'span', 'okf-ed-ftype', esc( t.label ) ) );
-
-		var dup = el( 'button', 'okf-ed-mini', '⧉' );
-		dup.type = 'button'; dup.title = T.duplicate;
-		dup.addEventListener( 'click', function ( ev ) { ev.stopPropagation(); duplicateField( c, f ); } );
-		head.appendChild( dup );
-
-		var del = el( 'button', 'okf-ed-mini danger', '×' );
-		del.type = 'button'; del.title = T.delete;
-		del.addEventListener( 'click', function ( ev ) {
-			ev.stopPropagation();
-			removeField( c, f.id );
-		} );
-		head.appendChild( del );
 		item.appendChild( head );
+
+		// Schwebende Toolbar am selektierten Feld (avn-Stil).
+		if ( ui.selected === f.id ) {
+			item.appendChild( buildTools( c, f ) );
+		}
 
 		// Live-Vorschau des echten Felds (serverseitig gerendert).
 		var live = el( 'div', 'okf-ed-live' );
@@ -415,11 +460,19 @@
 
 	/* ---- State-Operationen ---- */
 
-	// Selektieren ohne Voll-Render (Fokus im Inline-Input behalten).
+	// Selektieren ohne Voll-Render (Fokus im Inline-Input behalten):
+	// Markierung + Toolbar + Inspector gezielt aktualisieren.
 	function selectField( fid ) {
 		ui.selected = fid;
+		root.querySelectorAll( '.okf-ed-tools' ).forEach( function ( t ) { t.remove(); } );
 		root.querySelectorAll( '.okf-ed-field' ).forEach( function ( n ) {
-			n.classList.toggle( 'is-selected', n.dataset.fid === fid );
+			var on = n.dataset.fid === fid;
+			n.classList.toggle( 'is-selected', on );
+			if ( on ) {
+				var f = fieldById( fid );
+				var c = f ? containerById( f.container ) : null;
+				if ( f && c ) { n.appendChild( buildTools( c, f ) ); }
+			}
 		} );
 		var insp = root.querySelector( '.okf-ed-inspector' );
 		if ( insp ) { insp.parentNode.replaceChild( renderInspector(), insp ); }
