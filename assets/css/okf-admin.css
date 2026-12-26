@@ -1783,3 +1783,7 @@ body[class*="_page_oikode-"] .error:not(.ok-wrap .error) {
 .okf-ed-modal-title { font-weight: 600; font-size: 13px; }
 .okf-ed-modal-body { padding: 14px 16px; overflow-y: auto; }
 .okf-ed-modal-foot { padding: 10px 16px; border-top: 1px solid var(--ok-admin-border-light); display: flex; justify-content: flex-end; }
+
+/* Spaltenlayout: Felder füllen die Zeile nicht mehr (grow:0) — Spalten sichtbar */
+.okf-ed-flist.lay-2 .okf-ed-field { flex: 0 1 calc(50% - 3px); }
+.okf-ed-flist.lay-3 .okf-ed-field { flex: 0 1 calc(33.333% - 5px); }
