@@ -107,11 +107,16 @@
 		if ( ui.tab === 'fields' ) {
 			body.appendChild( renderCanvas() );
 			var side = el( 'aside', 'okf-ed-sidebar' );
-			side.appendChild( renderInspector() );
 			side.appendChild( renderPalette() );
 			body.appendChild( side );
 		} else {
 			body.appendChild( renderSettingsTab() );
+		}
+		// Settings-Modal aktualisieren bzw. schließen, wenn das Feld weg ist.
+		if ( 'fields' !== ui.tab || ! ui.selected || ! fieldById( ui.selected ) ) {
+			closeInspector();
+		} else {
+			showInspector();
 		}
 		root.appendChild( body );
 		schedulePreviews();
@@ -461,7 +466,7 @@
 	/* ---- State-Operationen ---- */
 
 	// Selektieren ohne Voll-Render (Fokus im Inline-Input behalten):
-	// Markierung + Toolbar + Inspector gezielt aktualisieren.
+	// Markierung + Toolbar + Settings-Modal gezielt aktualisieren.
 	function selectField( fid ) {
 		ui.selected = fid;
 		root.querySelectorAll( '.okf-ed-tools' ).forEach( function ( t ) { t.remove(); } );
@@ -474,8 +479,50 @@
 				if ( f && c ) { n.appendChild( buildTools( c, f ) ); }
 			}
 		} );
-		var insp = root.querySelector( '.okf-ed-inspector' );
-		if ( insp ) { insp.parentNode.replaceChild( renderInspector(), insp ); }
+		showInspector();
+	}
+
+	/* ---- Settings-Modal (Feld-Settings als Popup statt Sidebar) ---- */
+
+	var inspModal = null;
+	function closeInspector() {
+		if ( inspModal ) { inspModal.remove(); inspModal = null; }
+	}
+	function deselectField() {
+		ui.selected = null;
+		closeInspector();
+		root.querySelectorAll( '.okf-ed-field.is-selected' ).forEach( function ( n ) { n.classList.remove( 'is-selected' ); } );
+		root.querySelectorAll( '.okf-ed-tools' ).forEach( function ( t ) { t.remove(); } );
+	}
+	function showInspector() {
+		var f = ui.selected ? fieldById( ui.selected ) : null;
+		if ( ! f ) { closeInspector(); return; }
+		if ( ! inspModal ) {
+			inspModal = el( 'div', 'okf-ed-modal' );
+			var card = el( 'div', 'okf-ed-modal-card' );
+			var head = el( 'div', 'okf-ed-modal-head' );
+			head.appendChild( el( 'span', 'okf-ed-modal-title' ) );
+			var x = el( 'button', 'okf-ed-mini danger', '×' );
+			x.type = 'button';
+			x.addEventListener( 'click', deselectField );
+			head.appendChild( x );
+			card.appendChild( head );
+			card.appendChild( el( 'div', 'okf-ed-modal-body' ) );
+			inspModal.appendChild( card );
+			inspModal.addEventListener( 'click', function ( ev ) {
+				if ( ev.target === inspModal ) { deselectField(); }
+			} );
+			document.addEventListener( 'keydown', function ( ev ) {
+				if ( 'Escape' === ev.key && inspModal ) { deselectField(); }
+			} );
+			document.body.appendChild( inspModal );
+		}
+		var t = TYPES[ f.type ] || { label: f.type };
+		inspModal.querySelector( '.okf-ed-modal-title' ).textContent =
+			( T.inspector || 'Field settings' ) + ' — ' + ( f.label || t.label );
+		var bodyEl = inspModal.querySelector( '.okf-ed-modal-body' );
+		bodyEl.innerHTML = '';
+		bodyEl.appendChild( renderInspectorBody( f ) );
 	}
 
 	function addField( type, container, beforeId ) {
@@ -577,24 +624,14 @@
 
 	/* ---- Inspector ---- */
 
-	function renderInspector() {
-		var box = el( 'div', 'okf-ed-inspector' );
-		var f = ui.selected ? fieldById( ui.selected ) : null;
-		box.appendChild( el( 'div', 'okf-ed-insp-head', esc( T.inspector ) ) );
-
-		if ( ! f ) {
-			box.appendChild( el( 'p', 'okf-ed-empty', esc( T.noField ) ) );
-			return box;
-		}
-		var t = TYPES[ f.type ] || { settings: [] };
+	function renderInspectorBody( f ) {
 		var body = el( 'div', 'okf-ed-insp-body' );
-
+		var t = TYPES[ f.type ] || { settings: [] };
 		( t.settings || [] ).forEach( function ( key ) {
 			if ( key === 'conditions' ) { body.appendChild( renderConds( f ) ); return; }
 			body.appendChild( renderProp( f, key ) );
 		} );
-		box.appendChild( body );
-		return box;
+		return body;
 	}
 
 	function propWrap( key, input ) {
