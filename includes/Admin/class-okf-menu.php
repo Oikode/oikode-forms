@@ -136,6 +136,7 @@ final class Menu {
 					'moveDown'      => __( 'Move down', 'oikode-forms' ),
 					'desktop'       => __( 'Desktop width', 'oikode-forms' ),
 					'mobile'        => __( 'Mobile width', 'oikode-forms' ),
+					'close'         => __( 'Close', 'oikode-forms' ),
 				],
 				'ajaxurl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'okf_preview' ),

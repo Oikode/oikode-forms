@@ -1782,3 +1782,4 @@ body[class*="_page_oikode-"] .error:not(.ok-wrap .error) {
 .okf-ed-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--ok-admin-border-light); }
 .okf-ed-modal-title { font-weight: 600; font-size: 13px; }
 .okf-ed-modal-body { padding: 14px 16px; overflow-y: auto; }
+.okf-ed-modal-foot { padding: 10px 16px; border-top: 1px solid var(--ok-admin-border-light); display: flex; justify-content: flex-end; }
