@@ -81,6 +81,9 @@ foreach ( $forms as $f ) {
 <?php if ( isset( $_GET['deleted'] ) ) : ?>
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Entry deleted.', 'oikode-forms' ); ?></p></div>
 <?php endif; ?>
+<?php if ( isset( $_GET['empty'] ) ) : ?>
+	<div class="ok-notice ok-notice-error"><p><?php esc_html_e( 'Nothing to export for this selection.', 'oikode-forms' ); ?></p></div>
+<?php endif; ?>
 
 <div class="ok-card ok-card-wide">
 	<form method="get" action="" class="ok-filter">
@@ -92,6 +95,9 @@ foreach ( $forms as $f ) {
 			<?php endforeach; ?>
 		</select>
 		<button class="ok-button" type="submit"><?php esc_html_e( 'Filter', 'oikode-forms' ); ?></button>
+		<?php if ( $entries ) : ?>
+			<a class="ok-button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=okf_export_entries&form_id=' . $form_id ), 'okf_export_entries' ) ); ?>"><?php esc_html_e( 'Export (Excel)', 'oikode-forms' ); ?></a>
+		<?php endif; ?>
 	</form>
 
 	<?php if ( ! $entries ) : ?>

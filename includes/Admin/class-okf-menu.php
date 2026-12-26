@@ -43,6 +43,7 @@ final class Menu {
 		add_action( 'admin_post_okf_delete_form', [ self::class, 'delete_form' ] );
 		add_action( 'admin_post_okf_entry_status', [ self::class, 'entry_status' ] );
 		add_action( 'admin_post_okf_delete_entry', [ self::class, 'delete_entry' ] );
+		add_action( 'admin_post_okf_export_entries', [ self::class, 'export_entries' ] );
 		add_action( 'admin_post_okf_save_settings', [ self::class, 'save_settings' ] );
 		add_action( 'admin_post_okf_new_from_template', [ self::class, 'new_from_template' ] );
 		add_action( 'admin_post_okf_create_page', [ self::class, 'create_page' ] );
@@ -237,6 +238,74 @@ final class Menu {
 		}
 		EntryRepository::delete( absint( $_GET['id'] ?? 0 ) );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_ENTRIES . '&deleted=1' ) );
+		exit;
+	}
+
+	/** Einträge als Excel-CSV (UTF-8 BOM + Semikolon) exportieren — gefiltert wie die Liste. */
+	public static function export_entries(): void {
+		if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $_GET['_wpnonce'] ?? '', 'okf_export_entries' ) ) {
+			wp_die( 'Forbidden' );
+		}
+		$form_id = absint( $_GET['form_id'] ?? 0 );
+		$entries = EntryRepository::list( [ 'form_id' => $form_id, 'limit' => 20000 ] );
+		if ( ! $entries ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_ENTRIES . '&empty=1' ) );
+			exit;
+		}
+
+		// Feldspalten: name => label, union über die betroffenen Formulare.
+		$forms  = [];
+		foreach ( FormRepository::all() as $f ) {
+			$forms[ (int) $f['id'] ] = $f;
+		}
+		$columns = []; // name => label
+		$schemas = []; // form_id => [ name => field ]
+		foreach ( $entries as $e ) {
+			$fid = (int) $e['form_id'];
+			if ( ! isset( $schemas[ $fid ] ) ) {
+				$schemas[ $fid ] = [];
+				foreach ( FormSchema::input_fields( $forms[ $fid ]['schema'] ?? [] ) as $fld ) {
+					$schemas[ $fid ][ $fld['name'] ] = $fld;
+					if ( ! isset( $columns[ $fld['name'] ] ) ) {
+						$columns[ $fld['name'] ] = $fld['label'] ?? $fld['name'];
+					}
+				}
+			}
+		}
+
+		$slug = $form_id && isset( $forms[ $form_id ] ) ? sanitize_title( $forms[ $form_id ]['title'] ) : 'all';
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="okf-entries-' . $slug . '-' . gmdate( 'Ymd-His' ) . '.csv"' );
+
+		$out = fopen( 'php://output', 'w' );
+		fwrite( $out, "\xEF\xBB\xBF" ); // UTF-8 BOM — deutsches Excel erkennt Umlaute sonst nicht.
+		fputcsv( $out, array_merge( [ 'Form', 'Nr', 'Status', 'Datum', 'IP' ], array_values( $columns ) ), ';' );
+
+		foreach ( $entries as $e ) {
+			$row = [
+				$forms[ (int) $e['form_id'] ]['title'] ?? '',
+				(int) $e['entry_number'],
+				(string) $e['status'],
+				(string) $e['created_at'],
+				(string) ( $e['ip'] ?? '' ),
+			];
+			foreach ( array_keys( $columns ) as $name ) {
+				$val  = $e['entry_data'][ $name ] ?? '';
+				$fld  = $schemas[ (int) $e['form_id'] ][ $name ] ?? null;
+				$type = $fld ? FieldRegistry::get( $fld['type'] ) : null;
+				if ( $fld && $type ) {
+					$cell = $type->format( $fld, $val );
+				} elseif ( is_array( $val ) ) {
+					$cell = implode( ', ', array_map( fn( $x ) => is_array( $x ) ? ( $x['name'] ?? wp_json_encode( $x ) ) : (string) $x, $val ) );
+				} else {
+					$cell = (string) $val;
+				}
+				$row[] = $cell;
+			}
+			// fputcsv quotiert Felder mit Zeilenumbrüchen korrekt — Excel zeigt sie als Zellumbruch.
+			fputcsv( $out, $row, ';' );
+		}
+		fclose( $out );
 		exit;
 	}
 

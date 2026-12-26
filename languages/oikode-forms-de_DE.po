@@ -1006,3 +1006,9 @@ msgstr "Oikode-Formular"
 msgctxt "block description"
 msgid "Zeigt ein oikode-forms-Formular an."
 msgstr "Zeigt ein oikode-forms-Formular an."
+msgid "Export (Excel)"
+msgstr "Export (Excel)"
+
+msgid "Nothing to export for this selection."
+msgstr "Für diese Auswahl gibt es nichts zu exportieren."
+
