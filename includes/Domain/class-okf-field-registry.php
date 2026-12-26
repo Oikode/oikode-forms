@@ -42,6 +42,7 @@ final class FieldRegistry {
 				FieldTypes\CheckboxType::class,
 				FieldTypes\CheckboxesType::class,
 				FieldTypes\ConsentType::class,
+				FieldTypes\NewsletterType::class,
 				// Layout
 				FieldTypes\HeadingType::class,
 				FieldTypes\ParagraphType::class,

@@ -9,6 +9,7 @@ use Oikode\Forms\Storage\FormRepository;
 use Oikode\Forms\Submission\SubmissionHandler;
 use Oikode\Forms\Integrations\Shortcode;
 use Oikode\Forms\Integrations\Block;
+use Oikode\Forms\Integrations\Newsletter;
 use Oikode\Forms\Support\Updater;
 use Oikode\Forms\Admin\Menu;
 
@@ -28,6 +29,7 @@ final class Plugin {
 		SubmissionHandler::register();
 		Shortcode::register();
 		Block::register();
+		Newsletter::register();
 
 		if ( is_admin() ) {
 			Menu::register();

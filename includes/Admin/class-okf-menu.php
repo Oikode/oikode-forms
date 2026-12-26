@@ -99,6 +99,7 @@ final class Menu {
 			wp_localize_script( 'okf-editor', 'okfEditor', [
 				'schema'     => $form ? $form['schema'] : FormSchema::defaults(),
 				'fieldTypes' => $types,
+				'nlGroups'   => class_exists( '\Oikode\Newsletter\Domain\FormsApi' ) ? \Oikode\Newsletter\Domain\FormsApi::groups() : [],
 				'wpPages'    => array_map( fn( $p ) => [ 'id' => $p->ID, 'title' => $p->post_title, 'url' => get_permalink( $p ), 'edit' => get_edit_post_link( $p->ID, 'raw' ) ], get_pages( [ 'post_status' => 'publish', 'number' => 200 ] ) ),
 				'i18n'       => [
 					'page'          => __( 'Page', 'oikode-forms' ),
@@ -150,6 +151,7 @@ final class Menu {
 					'accept'         => __( 'Accepted file types', 'oikode-forms' ),
 					'multiple'       => __( 'Multiple files', 'oikode-forms' ),
 					'checkbox_label' => __( 'Checkbox text', 'oikode-forms' ),
+					'nl_group'       => __( 'Newsletter group', 'oikode-forms' ),
 					'default'        => __( 'Default value', 'oikode-forms' ),
 					'width_full'     => __( 'Full', 'oikode-forms' ),
 					'width_half'     => __( 'Half', 'oikode-forms' ),

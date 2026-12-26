@@ -571,6 +571,20 @@
 			input.addEventListener( 'change', function () { f.width = input.value; render(); } );
 			return propWrap( key, input );
 		}
+		if ( 'nl_group' === key ) {
+			input = el( 'select' );
+			var nl0 = el( 'option', '', esc( ( data.nlGroups && data.nlGroups.length ) ? '— automatic / per-subscriber choice —' : '— no groups available —' ) );
+			nl0.value = '';
+			input.appendChild( nl0 );
+			( data.nlGroups || [] ).forEach( function ( g ) {
+				var op = el( 'option', '', esc( g.name ) );
+				op.value = g.id;
+				if ( String( f.nl_group || '' ) === String( g.id ) ) { op.selected = true; }
+				input.appendChild( op );
+			} );
+			input.addEventListener( 'change', function () { f.nl_group = input.value ? parseInt( input.value, 10 ) : 0; } );
+			return propWrap( key, input );
+		}
 		if ( 'level' === key ) {
 			input = el( 'select' );
 			[ 'h2', 'h3', 'h4' ].forEach( function ( lv ) {
