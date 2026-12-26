@@ -36,10 +36,10 @@ $okf_row = function ( string $key, array $a ) use ( $ad ) {
 };
 ?>
 
-<div class="ok-section-header">
-	<h2><?php esc_html_e( 'Addons', 'oikode-forms' ); ?></h2>
-	<p class="ok-section-description"><?php esc_html_e( 'Optional extensions for oikode-forms and other Oikode plugins.', 'oikode-forms' ); ?></p>
-</div>
+<?php
+$ok_page_title = __( 'Addons', 'oikode-forms' );
+$ok_page_desc  = __( 'Optional extensions for oikode-forms and other Oikode plugins.', 'oikode-forms' );
+?>
 
 <?php if ( isset( $_GET['okf_addon_err'] ) ) : ?>
 	<div class="ok-notice ok-notice-error"><p><?php esc_html_e( 'Installation failed – please upload the release ZIP manually via Plugins → Add New → “Upload Plugin”.', 'oikode-forms' ); ?></p></div>

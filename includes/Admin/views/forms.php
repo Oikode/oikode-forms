@@ -13,11 +13,11 @@ defined( 'ABSPATH' ) || exit;
 
 $forms = FormRepository::all();
 ?>
-<div class="ok-section-header">
-	<h2><?php esc_html_e( 'Forms', 'oikode-forms' ); ?></h2>
-	<p class="ok-section-description"><?php esc_html_e( 'All forms. Embed via shortcode [okf_form id="…"] or the Gutenberg block.', 'oikode-forms' ); ?></p>
-	<p><a class="ok-button ok-button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_EDIT ) ); ?>"><?php esc_html_e( 'New form', 'oikode-forms' ); ?></a></p>
-</div>
+<?php
+$ok_page_title = __( 'Forms', 'oikode-forms' );
+$ok_page_desc  = __( 'All forms. Embed via shortcode [okf_form id="…"] or the Gutenberg block.', 'oikode-forms' )
+	. ' <a class="ok-button ok-button-primary" style="margin-left:8px" href="' . esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_EDIT ) ) . '">' . esc_html__( 'New form', 'oikode-forms' ) . '</a>';
+?>
 
 <?php if ( isset( $_GET['deleted'] ) ) : ?>
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Form deleted.', 'oikode-forms' ); ?></p></div>

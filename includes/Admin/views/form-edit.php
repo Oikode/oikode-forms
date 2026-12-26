@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 
 $id   = absint( $_GET['id'] ?? 0 );
 $form = $id ? FormRepository::get( $id ) : null;
+
+$ok_page_title = $form ? $form['title'] : __( 'New form', 'oikode-forms' );
 ?>
 <?php if ( isset( $_GET['saved'] ) ) : ?>
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Form saved.', 'oikode-forms' ); ?></p></div>

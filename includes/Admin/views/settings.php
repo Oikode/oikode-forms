@@ -37,10 +37,10 @@ $ok_render_link = static function ( string $key ) use ( $ok_sections, $ok_sectio
 	);
 };
 ?>
-<div class="ok-section-header">
-	<h2><?php esc_html_e( 'Settings', 'oikode-forms' ); ?></h2>
-	<p class="ok-section-description"><?php esc_html_e( 'Mail delivery, uploads, privacy and data.', 'oikode-forms' ); ?></p>
-</div>
+<?php
+$ok_page_title = __( 'Settings', 'oikode-forms' );
+$ok_page_desc  = __( 'Mail delivery, uploads, privacy and data.', 'oikode-forms' );
+?>
 
 <?php if ( isset( $_GET['saved'] ) ) : ?>
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Settings saved.', 'oikode-forms' ); ?></p></div>

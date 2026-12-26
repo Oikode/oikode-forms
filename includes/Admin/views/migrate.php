@@ -15,10 +15,10 @@ if ( $last ) { delete_transient( 'okf_mig_report' ); }
 $any = false;
 foreach ( $report as $r ) { if ( $r['available'] ) { $any = true; break; } }
 ?>
-<div class="ok-section-header">
-	<h2><?php esc_html_e( 'Migration', 'oikode-forms' ); ?></h2>
-	<p class="ok-section-description"><?php esc_html_e( 'Import forms, entries and mail log from the old vr-forms-v2 plugin. The import is idempotent — running it again only picks up rows that are not migrated yet.', 'oikode-forms' ); ?></p>
-</div>
+<?php
+$ok_page_title = __( 'Migration', 'oikode-forms' );
+$ok_page_desc  = __( 'Import forms, entries and mail log from the old vr-forms-v2 plugin. The import is idempotent — running it again only picks up rows that are not migrated yet.', 'oikode-forms' );
+?>
 
 <?php if ( $last ) : ?>
 	<div class="ok-card">

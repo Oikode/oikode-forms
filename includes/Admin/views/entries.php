@@ -29,12 +29,10 @@ if ( $entry_id ) {
 		}
 	}
 	?>
-	<div class="ok-section-header">
-		<h2><?php echo esc_html( sprintf( /* translators: %1$d entry number, %2$s form title */ __( 'Entry #%1$d — %2$s', 'oikode-forms' ), (int) $e['entry_number'], $form['title'] ?? '' ) ); ?></h2>
-		<p class="ok-section-description">
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_ENTRIES . ( $form ? '&form_id=' . (int) $form['id'] : '' ) ) ); ?>">&larr; <?php esc_html_e( 'Back to entries', 'oikode-forms' ); ?></a>
-		</p>
-	</div>
+	<?php
+	$ok_page_title = sprintf( /* translators: %1$d entry number, %2$s form title */ __( 'Entry #%1$d — %2$s', 'oikode-forms' ), (int) $e['entry_number'], $form['title'] ?? '' );
+	$ok_page_desc  = '<a href="' . esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_ENTRIES . ( $form ? '&form_id=' . (int) $form['id'] : '' ) ) ) . '">&larr; ' . esc_html__( 'Back to entries', 'oikode-forms' ) . '</a>';
+	?>
 
 	<div class="ok-card">
 		<table class="ok-table">
@@ -73,10 +71,10 @@ foreach ( $forms as $f ) {
 	$by_id[ $f['id'] ] = $f;
 }
 ?>
-<div class="ok-section-header">
-	<h2><?php esc_html_e( 'Entries', 'oikode-forms' ); ?></h2>
-	<p class="ok-section-description"><?php esc_html_e( 'All form submissions.', 'oikode-forms' ); ?></p>
-</div>
+<?php
+$ok_page_title = __( 'Entries', 'oikode-forms' );
+$ok_page_desc  = __( 'All form submissions.', 'oikode-forms' );
+?>
 
 <?php if ( isset( $_GET['deleted'] ) ) : ?>
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Entry deleted.', 'oikode-forms' ); ?></p></div>

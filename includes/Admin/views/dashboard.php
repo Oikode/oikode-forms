@@ -22,10 +22,10 @@ foreach ( $forms as $f ) {
 	$by_id[ $f['id'] ] = $f;
 }
 ?>
-<div class="ok-section-header">
-	<h2><?php esc_html_e( 'Overview', 'oikode-forms' ); ?></h2>
-	<p class="ok-section-description"><?php esc_html_e( 'Forms, submissions and mail delivery at a glance.', 'oikode-forms' ); ?></p>
-</div>
+<?php
+$ok_page_title = __( 'Overview', 'oikode-forms' );
+$ok_page_desc  = __( 'Forms, submissions and mail delivery at a glance.', 'oikode-forms' );
+?>
 
 <div class="ok-grid">
 
