@@ -81,7 +81,7 @@ $log = MailLog::list( [ 'limit' => 10 ] );
 	</form>
 </div>
 
-<div class="ok-card">
+<div class="ok-card ok-card-wide">
 	<h3><?php esc_html_e( 'Mail log', 'oikode-forms' ); ?></h3>
 	<?php if ( ! $log ) : ?>
 		<p class="ok-muted"><?php esc_html_e( 'No mails logged yet.', 'oikode-forms' ); ?></p>

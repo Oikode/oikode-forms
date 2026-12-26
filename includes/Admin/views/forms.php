@@ -29,14 +29,14 @@ $forms = FormRepository::all();
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Template deleted.', 'oikode-forms' ); ?></p></div>
 <?php endif; ?>
 
-<div class="ok-card okf-tpl-teaser">
+<div class="ok-card ok-card-wide okf-tpl-teaser">
 	<p>
 		<strong><?php esc_html_e( 'Start from a template:', 'oikode-forms' ); ?></strong>
 		<a class="ok-button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_TPLS ) ); ?>"><?php esc_html_e( 'Choose template', 'oikode-forms' ); ?></a>
 	</p>
 </div>
 
-<div class="ok-card">
+<div class="ok-card ok-card-wide">
 	<?php if ( ! $forms ) : ?>
 		<p class="ok-muted"><?php esc_html_e( 'No forms yet. Create your first form.', 'oikode-forms' ); ?></p>
 	<?php else : ?>

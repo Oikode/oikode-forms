@@ -82,7 +82,7 @@ foreach ( $forms as $f ) {
 	<div class="ok-notice ok-notice-success"><p><?php esc_html_e( 'Entry deleted.', 'oikode-forms' ); ?></p></div>
 <?php endif; ?>
 
-<div class="ok-card">
+<div class="ok-card ok-card-wide">
 	<form method="get" action="" class="ok-filter">
 		<input type="hidden" name="page" value="<?php echo esc_attr( Menu::SLUG_ENTRIES ); ?>">
 		<select name="form_id">
