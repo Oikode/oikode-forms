@@ -1796,7 +1796,7 @@ body[class*="_page_oikode-"] .error:not(.ok-wrap .error) {
 
 /* Hero: Seitentitel im Header (› Trenner, Links lesbar auf Lila) */
 .ok-title-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
-.ok-header .ok-subtitle a { color: inherit; }
+.ok-header .ok-subtitle a { color: #ffe28a; }
 .ok-header .ok-subtitle a:not(.ok-button) { text-decoration: underline; }
 .ok-header .ok-subtitle .ok-button-primary { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); }
 
