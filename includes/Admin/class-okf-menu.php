@@ -23,6 +23,7 @@ final class Menu {
 	const SLUG_ENTRIES  = 'oikode-forms-entries';
 	const SLUG_TPLS     = 'oikode-forms-templates';
 	const SLUG_ADDONS   = 'oikode-forms-addons';
+	const SLUG_MIGRATE  = 'oikode-forms-migrate';
 	const SLUG_SETTINGS = 'oikode-forms-settings';
 
 	const PAGES = [
@@ -32,6 +33,7 @@ final class Menu {
 		self::SLUG_ENTRIES  => 'entries',
 		self::SLUG_TPLS     => 'templates',
 		self::SLUG_ADDONS   => 'addons',
+		self::SLUG_MIGRATE  => 'migrate',
 		self::SLUG_SETTINGS => 'settings',
 	];
 
@@ -47,6 +49,7 @@ final class Menu {
 		add_action( 'admin_post_okf_save_template', [ self::class, 'save_template' ] );
 		add_action( 'admin_post_okf_delete_template', [ self::class, 'delete_template' ] );
 		add_action( 'admin_post_okf_test_mail', [ self::class, 'test_mail' ] );
+		add_action( 'admin_post_okf_run_migration', [ self::class, 'run_migration' ] );
 		add_action( 'wp_ajax_okf_thanks_page', [ self::class, 'ajax_thanks_page' ] );
 		add_action( 'wp_ajax_okf_render_fields', [ self::class, 'ajax_render_fields' ] );
 		add_action( 'admin_enqueue_scripts', [ self::class, 'assets' ] );
@@ -66,6 +69,7 @@ final class Menu {
 		add_submenu_page( self::SLUG, __( 'Templates', 'oikode-forms' ), __( 'Templates', 'oikode-forms' ), 'manage_options', self::SLUG_TPLS, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Addons', 'oikode-forms' ), __( 'Addons', 'oikode-forms' ), 'manage_options', self::SLUG_ADDONS, [ self::class, 'render' ] );
 		Addons::instance()->run();
+		add_submenu_page( self::SLUG, __( 'Migration', 'oikode-forms' ), __( 'Migration', 'oikode-forms' ), 'manage_options', self::SLUG_MIGRATE, [ self::class, 'render' ] );
 		add_submenu_page( self::SLUG, __( 'Settings', 'oikode-forms' ), __( 'Settings', 'oikode-forms' ), 'manage_options', self::SLUG_SETTINGS, [ self::class, 'render' ] );
 	}
 
@@ -232,6 +236,16 @@ final class Menu {
 		}
 		EntryRepository::delete( absint( $_GET['id'] ?? 0 ) );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_ENTRIES . '&deleted=1' ) );
+		exit;
+	}
+
+	public static function run_migration(): void {
+		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'okf_run_migration' ) ) {
+			wp_die( 'Forbidden' );
+		}
+		$result = \Oikode\Forms\Migration\Migrator::run();
+		set_transient( 'okf_mig_report', $result, HOUR_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_MIGRATE . '&migrated=1' ) );
 		exit;
 	}
 
