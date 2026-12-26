@@ -3,7 +3,18 @@ Contributors: oikode
 Tags: forms, contact form, form builder, conditional logic
 Requires at least: 6.4
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv3 or later
 
 Formular-Builder: Mehrseiten-Formulare, Conditional Logic, Mail-Versand (SMTP), Einträge, Vorlagen und Feedback-Seiten.
+
+== Changelog ==
+
+= 0.2.0 =
+* Editor: avn-Layout (Canvas links, Sidebar rechts mit Accordion-Palette), Settings via Zahnrad-Modal, Desktop/Mail/Mobile-Ansichten, schwebende Feld-Toolbar
+* Neu: Migrations-Assistent vr-forms-v2 (Formulare inkl. Seiten/Container/Felder, Eintraege, Mail-Log; idempotent)
+* Fix: Spalten-Layouts 2/3 zeigten keine Spalten (flex-grow)
+* i18n: POT aktualisiert, de_DE/_formal vervollstaendigt, en_US neu
+
+= 0.1.0 =
+* Erste Version
