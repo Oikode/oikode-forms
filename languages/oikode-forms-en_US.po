@@ -710,3 +710,15 @@ msgstr "Oikode Form"
 msgid "Zeigt ein oikode-forms-Formular an."
 msgstr "Zeigt ein oikode-forms-Formular an."
 
+msgid "Bulk actions"
+msgstr "Bulk actions"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Delete selected forms including all entries?"
+msgstr "Delete selected forms including all entries?"
+
+msgid "%d items processed."
+msgstr "%d items processed."
+

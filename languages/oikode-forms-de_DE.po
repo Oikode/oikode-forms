@@ -1012,3 +1012,15 @@ msgstr "Export (Excel)"
 msgid "Nothing to export for this selection."
 msgstr "Für diese Auswahl gibt es nichts zu exportieren."
 
+msgid "Bulk actions"
+msgstr "Massenaktionen"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Delete selected forms including all entries?"
+msgstr "Ausgewählte Formulare inklusive aller Einträge löschen?"
+
+msgid "%d items processed."
+msgstr "%d Einträge verarbeitet."
+

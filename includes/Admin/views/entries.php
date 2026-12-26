@@ -98,11 +98,29 @@ $ok_page_desc  = __( 'All form submissions.', 'oikode-forms' );
 		<?php endif; ?>
 	</form>
 
+	<?php if ( isset( $_GET['bulked'] ) ) : ?>
+		<div class="ok-notice ok-notice-success"><p><?php echo esc_html( sprintf( /* translators: %d: number of items */ __( '%d items processed.', 'oikode-forms' ), absint( $_GET['bulked'] ) ) ); ?></p></div>
+	<?php endif; ?>
+
 	<?php if ( ! $entries ) : ?>
 		<p class="ok-muted"><?php esc_html_e( 'No entries.', 'oikode-forms' ); ?></p>
 	<?php else : ?>
+	<form id="okf-bulk-entries" class="ok-bulk-bar" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php wp_nonce_field( 'okf_bulk_entries' ); ?>
+		<input type="hidden" name="action" value="okf_bulk_entries">
+		<input type="hidden" name="form_id" value="<?php echo (int) $form_id; ?>">
+		<select name="do">
+			<option value=""><?php esc_html_e( 'Bulk actions', 'oikode-forms' ); ?></option>
+			<option value="read"><?php esc_html_e( 'Mark read', 'oikode-forms' ); ?></option>
+			<option value="new"><?php esc_html_e( 'Mark new', 'oikode-forms' ); ?></option>
+			<option value="archived"><?php esc_html_e( 'Archive', 'oikode-forms' ); ?></option>
+			<option value="delete"><?php esc_html_e( 'Delete', 'oikode-forms' ); ?></option>
+		</select>
+		<button class="ok-button" type="submit"><?php esc_html_e( 'Apply', 'oikode-forms' ); ?></button>
+	</form>
 	<table class="ok-table">
 		<thead><tr>
+			<th class="ok-bulk-check"><input type="checkbox" onclick="var c=this.checked;this.closest('table').querySelectorAll('.ok-bulk-id').forEach(function(x){x.checked=c;});"></th>
 			<th>#</th><th><?php esc_html_e( 'Form', 'oikode-forms' ); ?></th>
 			<th><?php esc_html_e( 'Summary', 'oikode-forms' ); ?></th>
 			<th><?php esc_html_e( 'Status', 'oikode-forms' ); ?></th>
@@ -116,6 +134,7 @@ $ok_page_desc  = __( 'All form submissions.', 'oikode-forms' );
 			}
 			?>
 			<tr>
+				<td class="ok-bulk-check"><input type="checkbox" class="ok-bulk-id" name="ids[]" value="<?php echo (int) $e['id']; ?>" form="okf-bulk-entries"></td>
 				<td><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_ENTRIES . '&entry=' . (int) $e['id'] ) ); ?>">#<?php echo (int) $e['entry_number']; ?></a></td>
 				<td><?php echo esc_html( $by_id[ $e['form_id'] ]['title'] ?? '—' ); ?></td>
 				<td><?php echo esc_html( implode( ' · ', array_filter( $summary ) ) ); ?></td>

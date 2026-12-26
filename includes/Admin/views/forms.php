@@ -40,8 +40,22 @@ $ok_page_desc  = __( 'All forms. Embed via shortcode [okf_form id="…"] or the 
 	<?php if ( ! $forms ) : ?>
 		<p class="ok-muted"><?php esc_html_e( 'No forms yet. Create your first form.', 'oikode-forms' ); ?></p>
 	<?php else : ?>
+	<?php if ( isset( $_GET['bulked'] ) ) : ?>
+		<div class="ok-notice ok-notice-success"><p><?php echo esc_html( sprintf( /* translators: %d: number of items */ __( '%d items processed.', 'oikode-forms' ), absint( $_GET['bulked'] ) ) ); ?></p></div>
+	<?php endif; ?>
+
+	<form id="okf-bulk-forms" class="ok-bulk-bar" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return this.do.value !== 'delete' || confirm('<?php echo esc_js( __( 'Delete selected forms including all entries?', 'oikode-forms' ) ); ?>');">
+		<?php wp_nonce_field( 'okf_bulk_forms' ); ?>
+		<input type="hidden" name="action" value="okf_bulk_forms">
+		<select name="do">
+			<option value=""><?php esc_html_e( 'Bulk actions', 'oikode-forms' ); ?></option>
+			<option value="delete"><?php esc_html_e( 'Delete', 'oikode-forms' ); ?></option>
+		</select>
+		<button class="ok-button" type="submit"><?php esc_html_e( 'Apply', 'oikode-forms' ); ?></button>
+	</form>
 	<table class="ok-table">
 		<thead><tr>
+			<th class="ok-bulk-check"><input type="checkbox" onclick="var c=this.checked;this.closest('table').querySelectorAll('.ok-bulk-id').forEach(function(x){x.checked=c;});"></th>
 			<th><?php esc_html_e( 'Title', 'oikode-forms' ); ?></th>
 			<th><?php esc_html_e( 'Fields', 'oikode-forms' ); ?></th>
 			<th><?php esc_html_e( 'Entries', 'oikode-forms' ); ?></th>
@@ -51,6 +65,7 @@ $ok_page_desc  = __( 'All forms. Embed via shortcode [okf_form id="…"] or the 
 		<tbody>
 		<?php foreach ( $forms as $f ) : ?>
 			<tr>
+				<td class="ok-bulk-check"><input type="checkbox" class="ok-bulk-id" name="ids[]" value="<?php echo (int) $f['id']; ?>" form="okf-bulk-forms"></td>
 				<td><strong><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_EDIT . '&id=' . (int) $f['id'] ) ); ?>"><?php echo esc_html( $f['title'] ); ?></a></strong></td>
 				<td><?php echo (int) count( FormSchema::input_fields( $f['schema'] ) ); ?></td>
 				<td><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_ENTRIES . '&form_id=' . (int) $f['id'] ) ); ?>"><?php echo (int) EntryRepository::count( $f['id'] ); ?></a></td>

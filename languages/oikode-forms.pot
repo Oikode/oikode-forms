@@ -1014,3 +1014,15 @@ msgstr ""
 msgid "Nothing to export for this selection."
 msgstr ""
 
+msgid "Bulk actions"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Delete selected forms including all entries?"
+msgstr ""
+
+msgid "%d items processed."
+msgstr ""
+

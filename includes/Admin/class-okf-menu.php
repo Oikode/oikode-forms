@@ -44,6 +44,8 @@ final class Menu {
 		add_action( 'admin_post_okf_entry_status', [ self::class, 'entry_status' ] );
 		add_action( 'admin_post_okf_delete_entry', [ self::class, 'delete_entry' ] );
 		add_action( 'admin_post_okf_export_entries', [ self::class, 'export_entries' ] );
+		add_action( 'admin_post_okf_bulk_entries', [ self::class, 'bulk_entries' ] );
+		add_action( 'admin_post_okf_bulk_forms', [ self::class, 'bulk_forms' ] );
 		add_action( 'admin_post_okf_save_settings', [ self::class, 'save_settings' ] );
 		add_action( 'admin_post_okf_new_from_template', [ self::class, 'new_from_template' ] );
 		add_action( 'admin_post_okf_create_page', [ self::class, 'create_page' ] );
@@ -306,6 +308,43 @@ final class Menu {
 			fputcsv( $out, $row, ';' );
 		}
 		fclose( $out );
+		exit;
+	}
+
+	/** Bulk-Aktionen: Einträge (Status/Löschen), Formulare (Löschen). */
+	public static function bulk_entries(): void {
+		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'okf_bulk_entries' ) ) {
+			wp_die( 'Forbidden' );
+		}
+		$do  = sanitize_key( $_POST['do'] ?? '' );
+		$fid = absint( $_POST['form_id'] ?? 0 );
+		$n   = 0;
+		foreach ( array_map( 'absint', (array) ( $_POST['ids'] ?? [] ) ) as $id ) {
+			if ( 'delete' === $do ) {
+				EntryRepository::delete( $id );
+				$n++;
+			} elseif ( in_array( $do, [ 'new', 'read', 'archived' ], true ) ) {
+				EntryRepository::set_status( $id, $do );
+				$n++;
+			}
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_ENTRIES . '&bulked=' . $n . ( $fid ? '&form_id=' . $fid : '' ) ) );
+		exit;
+	}
+
+	public static function bulk_forms(): void {
+		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'okf_bulk_forms' ) ) {
+			wp_die( 'Forbidden' );
+		}
+		$n = 0;
+		if ( 'delete' === sanitize_key( $_POST['do'] ?? '' ) ) {
+			foreach ( array_map( 'absint', (array) ( $_POST['ids'] ?? [] ) ) as $id ) {
+				FormRepository::delete( $id );
+				EntryRepository::delete_by_form( $id );
+				$n++;
+			}
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_FORMS . '&bulked=' . $n ) );
 		exit;
 	}
 
