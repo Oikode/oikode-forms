@@ -62,7 +62,7 @@ $ok_page_desc  = __( 'Other Oikode plugins – installable directly from GitHub 
 <div class="ok-addon-grid">
 	<?php foreach ( Addons::FAMILY as $key => $a ) :
 		if ( ! empty( $a['self'] ) ) { continue; }
-		if ( isset( $a['listed'] ) && ! $a['listed'] && 'missing' === $ad->status( $key ) ) { continue; }
+		if ( isset( $a['listed'] ) && ! $a['listed'] ) { continue; }
 		$okf_card( $key, $a );
 	endforeach; ?>
 </div>
