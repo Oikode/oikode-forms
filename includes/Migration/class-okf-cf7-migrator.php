@@ -367,10 +367,10 @@ final class Cf7Migrator {
 				$titles[ $k ] = $v;
 			}
 		}
-		$replace = function ( string $content ) use ( $titles, &$unmapped ) {
+		$replace = function ( string $content, bool $escape = false ) use ( $titles, &$unmapped ) {
 			return preg_replace_callback(
 				'/\[contact-form-7[^\]]*\]/',
-				function ( $mm ) use ( $titles, &$unmapped ) {
+				function ( $mm ) use ( $titles, &$unmapped, $escape ) {
 					// title="X" oder title=\"X\" (escaptes JSON; \x5c = Backslash)
 					if ( ! preg_match( '/title=\x5c?"([^"\x5c]+)/', $mm[0], $tm ) ) {
 						$unmapped[] = $mm[0];
@@ -383,9 +383,12 @@ final class Cf7Migrator {
 					}
 					$entry   = is_array( $titles[ $t ] ) ? $titles[ $t ] : [ 'id' => (int) $titles[ $t ], 'variant' => null ];
 					$variant = $entry['variant'] ? ' v_ansprechpartner="' . str_replace( [ '"', '\\' ], '', $entry['variant'] ) . '"' : '';
-					return strpos( $mm[0], '\\"' ) !== false
-						? str_replace( '"', '\\"', '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']' )
-						: '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']';
+					$out     = '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']';
+					// In _elementor_data (JSON) IMMER escapen — unabhängig vom Stil
+					// der Fundstelle, sonst bleibt/ist das Meta kein valides JSON.
+					return $escape || strpos( $mm[0], '\\"' ) !== false
+						? str_replace( '"', '\\"', $out )
+						: $out;
 				},
 				$content
 			);
@@ -411,7 +414,7 @@ final class Cf7Migrator {
 					'meta_value' => $r->meta_value,
 				] );
 			}
-			$new = $replace( $r->meta_value );
+			$new = $replace( $r->meta_value, true );
 			if ( $new !== $r->meta_value ) {
 				$wpdb->update( $wpdb->postmeta, [ 'meta_value' => $new ], [ 'post_id' => $r->post_id, 'meta_key' => '_elementor_data' ] );
 				delete_post_meta( $r->post_id, '_elementor_css' );
