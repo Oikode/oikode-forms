@@ -807,7 +807,7 @@
 		if ( ! m.routing ) { m.routing = { field: '', map: {} }; }
 		if ( ! m.routing.map ) { m.routing.map = {}; }
 
-		var choiceFields = inputFields().filter( function ( x ) { return 'select' === x.type || 'radio' === x.type; } );
+		var choiceFields = inputFields().filter( function ( x ) { return 'select' === x.type || 'radio' === x.type || 'hidden' === x.type; } );
 		var rfs = el( 'select' );
 		rfs.appendChild( el( 'option', '', '— kein Routing —' ) );
 		choiceFields.forEach( function ( x ) {
@@ -824,6 +824,39 @@
 			mapWrap.innerHTML = '';
 			var f = choiceFields.find( function ( x ) { return x.name === m.routing.field; } );
 			if ( ! f ) { return; }
+			if ( 'hidden' === f.type ) {
+				// Hidden-Feld: Varianten kommen aus v_<feld>-Shortcode-Presets,
+				// nicht aus Optionen → freie Schlüssel/E-Mail-Paare.
+				var pairs = Object.keys( m.routing.map ).map( function ( k ) { return [ k, m.routing.map[ k ] ]; } );
+				if ( ! pairs.length ) { pairs.push( [ '', '' ] ); }
+				var rowsWrap = el( 'div' );
+				mapWrap.appendChild( rowsWrap );
+				var syncMap = function () {
+					var nm = {};
+					pairs.forEach( function ( p ) { if ( p[0] ) { nm[ p[0] ] = p[1]; } } );
+					m.routing.map = nm;
+				};
+				var renderPairs = function () {
+					rowsWrap.innerHTML = '';
+					pairs.forEach( function ( pair, i ) {
+						var row = el( 'div', 'okf-ed-rrow' );
+						var ki = el( 'input' ); ki.type = 'text'; ki.placeholder = 'Variante (v_' + f.name + '-Wert)'; ki.value = pair[0];
+						var vi = el( 'input' ); vi.type = 'email'; vi.placeholder = 'empfaenger@example.org'; vi.value = pair[1];
+						var rm = el( 'button', 'okf-ed-mini danger', '×' ); rm.type = 'button';
+						ki.addEventListener( 'input', function () { pair[0] = ki.value; syncMap(); } );
+						vi.addEventListener( 'input', function () { pair[1] = vi.value; syncMap(); } );
+						rm.addEventListener( 'click', function () { pairs.splice( i, 1 ); syncMap(); renderPairs(); } );
+						row.appendChild( ki ); row.appendChild( vi ); row.appendChild( rm );
+						rowsWrap.appendChild( row );
+					} );
+				};
+				renderPairs();
+				var add = el( 'button', 'okf-ed-mini', '+ Variante' ); add.type = 'button';
+				add.addEventListener( 'click', function () { pairs.push( [ '', '' ] ); renderPairs(); } );
+				mapWrap.appendChild( add );
+				mapWrap.appendChild( el( 'p', 'okf-ed-cond-hint', 'Schlüssel = Wert aus [okf_form … v_' + f.name + '="Schlüssel"]. Leere/unbekannte Werte fallen auf den Standard-Empfänger zurück.' ) );
+				return;
+			}
 			( f.options || [] ).forEach( function ( opt ) {
 				var row = el( 'div', 'okf-ed-rrow' );
 				row.appendChild( el( 'span', 'okf-ed-ropt', esc( opt ) ) );
