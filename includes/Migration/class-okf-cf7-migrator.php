@@ -140,7 +140,7 @@ final class Cf7Migrator {
 	/**
 	 * Schritt 1: CF7-Formulare als okf-Formulare anlegen (idempotent).
 	 * Identische Formulare (gleiche Felder + Mails, nur anderer Empfänger)
-	 * werden zu EINEM okf-Formular zusammengeführt: Hidden-Feld okf_variant
+	 * werden zu EINEM okf-Formular zusammengeführt: Hidden-Feld ansprechpartner
 	 * + Mail-Routing (Variante → Empfänger).
 	 */
 	public static function import_forms(): array {
@@ -182,10 +182,10 @@ final class Cf7Migrator {
 						}
 					}
 					$schema['fields'][] = [
-						'type' => 'hidden', 'name' => 'okf_variant',
-						'label' => __( 'Form', 'oikode-forms' ), 'width' => 'full',
+						'type' => 'hidden', 'name' => 'ansprechpartner',
+						'label' => __( 'Contact person', 'oikode-forms' ), 'width' => 'full',
 					];
-					$schema['mail']['routing'] = [ 'field' => 'okf_variant', 'map' => $routing ];
+					$schema['mail']['routing'] = [ 'field' => 'ansprechpartner', 'map' => $routing ];
 				}
 				$id = FormRepository::save( [
 					'title'  => $members[0]->post_title,
@@ -382,7 +382,7 @@ final class Cf7Migrator {
 						return $mm[0];
 					}
 					$entry   = is_array( $titles[ $t ] ) ? $titles[ $t ] : [ 'id' => (int) $titles[ $t ], 'variant' => null ];
-					$variant = $entry['variant'] ? ' v_okf_variant="' . str_replace( [ '"', '\\' ], '', $entry['variant'] ) . '"' : '';
+					$variant = $entry['variant'] ? ' v_ansprechpartner="' . str_replace( [ '"', '\\' ], '', $entry['variant'] ) . '"' : '';
 					return strpos( $mm[0], '\\"' ) !== false
 						? str_replace( '"', '\\"', '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']' )
 						: '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']';

@@ -863,3 +863,6 @@ msgstr "identical to #%d"
 
 msgid "recipient variant"
 msgstr "recipient variant"
+
+msgid "Contact person"
+msgstr "Contact person"

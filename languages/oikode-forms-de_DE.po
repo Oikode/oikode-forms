@@ -1165,3 +1165,6 @@ msgstr "identisch mit #%d"
 
 msgid "recipient variant"
 msgstr "Empfänger-Variante"
+
+msgid "Contact person"
+msgstr "Ansprechpartner"
