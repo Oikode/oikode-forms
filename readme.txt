@@ -3,12 +3,15 @@ Contributors: oikode
 Tags: forms, contact form, form builder, conditional logic
 Requires at least: 6.4
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 
 Formular-Builder: Mehrseiten-Formulare, Conditional Logic, Mail-Versand (SMTP), Einträge, Vorlagen und Feedback-Seiten.
 
 == Changelog ==
+
+= 1.1.0 =
+* Neu: Generischer Contact-Form-7-Importer im Migration-Tab — Formulare, Mails, Autoresponder + Shortcode-Rewrite (post_content + Elementor) mit Backup.
 
 = 1.0.0 =
 * Erstes stabiles Release.

@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/Oikode/oikode-forms
  * Update URI:        https://github.com/Oikode/oikode-forms
  * Description:       Formular-Builder: Mehrseiten-Formulare mit Containern, Conditional Logic, Mail-Versand (SMTP), Einträge-Verwaltung und PDF-Export.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Kai Naumann / Oikode
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OKF_VERSION', '1.0.0' );
+define( 'OKF_VERSION', '1.1.0' );
 define( 'OKF_DB_VERSION', '0.2.0' );
 define( 'OKF_FILE', __FILE__ );
 define( 'OKF_DIR', plugin_dir_path( __FILE__ ) );
