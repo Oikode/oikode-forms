@@ -866,3 +866,6 @@ msgstr "recipient variant"
 
 msgid "Contact person"
 msgstr "Contact person"
+
+msgid "Extends %s with:"
+msgstr "Extends %s with:"

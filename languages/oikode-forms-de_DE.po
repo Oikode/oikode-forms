@@ -1168,3 +1168,6 @@ msgstr "Empfänger-Variante"
 
 msgid "Contact person"
 msgstr "Ansprechpartner"
+
+msgid "Extends %s with:"
+msgstr "Erweitert %s um:"
