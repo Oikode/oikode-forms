@@ -19,12 +19,14 @@ final class Mailer {
 		$mail = $form['schema']['mail'];
 		$set  = $form['schema']['settings'];
 
+		$notif_to = '';
 		if ( ! empty( $set['send_notification'] ) ) {
 			$to      = self::route_recipient( $mail, $values ) ?: self::resolve_to( $mail['notification_to'], $values ) ?: get_option( 'admin_email' );
 			$subject = self::placeholders( $mail['notification_subject'] ?: sprintf( '[%s] %s', wp_parse_url( home_url(), PHP_URL_HOST ), $form['title'] ), $form, $values, $entry_id );
 			$body    = self::placeholders( $mail['notification_body'] ?: self::default_body( $form, $values ), $form, $values, $entry_id );
 			$attach  = array_merge( self::paths( $files ), self::media_paths( $mail['attachments'] ?? [] ) );
-			self::send( $form['id'], 'notification', $to, $subject, $body, $attach );
+			self::send( $form['id'], 'notification', $to, $subject, $body, $attach, self::visitor_reply_to( $mail, $form, $values ) );
+			$notif_to = $to;
 		}
 
 		if ( ! empty( $set['send_confirmation'] ) && ! empty( $mail['confirm_enabled'] ) ) {
@@ -33,7 +35,7 @@ final class Mailer {
 			if ( $to && is_email( $to ) ) {
 				$subject = self::placeholders( $mail['confirm_subject'] ?: __( 'We received your submission', 'oikode-forms' ), $form, $values, $entry_id );
 				$body    = self::placeholders( $mail['confirm_body'] ?: $form['schema']['settings']['success_message'], $form, $values, $entry_id );
-				self::send( $form['id'], 'confirmation', $to, $subject, $body, self::media_paths( $mail['confirm_attachments'] ?? [] ) );
+				self::send( $form['id'], 'confirmation', $to, $subject, $body, self::media_paths( $mail['confirm_attachments'] ?? [] ), $notif_to );
 			}
 		}
 	}
@@ -113,11 +115,25 @@ final class Mailer {
 		return $out;
 	}
 
-	private static function send( int $form_id, string $type, string $to, string $subject, string $body, array $attachments ): void {
+	/** Reply-To der Notification: konfiguriertes Feld, sonst erstes E-Mail-Feld. */
+	private static function visitor_reply_to( array $mail, array $form, array $values ): string {
+		$field = $mail['reply_to_field'] ?? '';
+		if ( $field && is_email( $values[ $field ] ?? '' ) ) {
+			return $values[ $field ];
+		}
+		foreach ( FormSchema::input_fields( $form['schema'] ) as $f ) {
+			if ( 'email' === ( $f['type'] ?? '' ) && is_email( $values[ $f['name'] ] ?? '' ) ) {
+				return $values[ $f['name'] ];
+			}
+		}
+		return '';
+	}
+
+	private static function send( int $form_id, string $type, string $to, string $subject, string $body, array $attachments, string $reply_to = '' ): void {
 		$transport = Settings::get( 'mail_transport' );
 		$from      = Settings::get( 'mail_from_email' );
 		$from_name = Settings::get( 'mail_from_name' );
-		$reply_to  = Settings::get( 'mail_reply_to' );
+		$reply_to  = $reply_to ?: Settings::get( 'mail_reply_to' );
 
 		$headers = [ 'Content-Type: text/plain; charset=UTF-8' ];
 		if ( $from && is_email( $from ) ) {

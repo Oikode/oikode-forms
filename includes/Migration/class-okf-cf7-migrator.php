@@ -283,6 +283,10 @@ final class Cf7Migrator {
 				'notification_subject' => self::placeholders( (string) ( $mail['subject'] ?? '' ) ),
 				'notification_body'    => self::placeholders( (string) ( $mail['body'] ?? '' ) ),
 			];
+			// additional_headers: Reply-To: [feld] → reply_to_field
+			if ( preg_match( '/reply-to:\s*\[([a-z0-9_-]+)\]/i', (string) ( $mail['additional_headers'] ?? '' ), $rm ) ) {
+				$out['mail']['reply_to_field'] = sanitize_key( $rm[1] );
+			}
 		}
 		if ( is_array( $mail2 ) && ! empty( $mail2['active'] ) ) {
 			$out['mail']['confirm_enabled']  = true;
