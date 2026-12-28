@@ -55,6 +55,7 @@ final class Menu {
 		add_action( 'admin_post_okf_delete_template', [ self::class, 'delete_template' ] );
 		add_action( 'admin_post_okf_test_mail', [ self::class, 'test_mail' ] );
 		add_action( 'admin_post_okf_run_migration', [ self::class, 'run_migration' ] );
+		add_action( 'admin_post_okf_run_cf7_migration', [ self::class, 'run_cf7_migration' ] );
 		add_action( 'wp_ajax_okf_thanks_page', [ self::class, 'ajax_thanks_page' ] );
 		add_action( 'wp_ajax_okf_render_fields', [ self::class, 'ajax_render_fields' ] );
 		add_action( 'admin_enqueue_scripts', [ self::class, 'assets' ] );
@@ -358,6 +359,16 @@ final class Menu {
 		$result = \Oikode\Forms\Migration\Migrator::run();
 		set_transient( 'okf_mig_report', $result, HOUR_IN_SECONDS );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_MIGRATE . '&migrated=1' ) );
+		exit;
+	}
+
+	public static function run_cf7_migration(): void {
+		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'okf_run_cf7_migration' ) ) {
+			wp_die( 'Forbidden' );
+		}
+		$result = \Oikode\Forms\Migration\Cf7Migrator::run();
+		set_transient( 'okf_cf7_mig_report', $result, HOUR_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_MIGRATE . '&cf7=1' ) );
 		exit;
 	}
 

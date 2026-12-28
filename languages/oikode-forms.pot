@@ -1080,3 +1080,51 @@ msgstr ""
 msgid "Other Oikode plugins – installable directly from GitHub releases. Integrations activate automatically once a plugin is installed and active."
 msgstr ""
 
+
+msgid "Last CF7 import result"
+msgstr ""
+
+msgid "Forms imported"
+msgstr ""
+
+msgid "Already imported (linked)"
+msgstr ""
+
+msgid "Skipped"
+msgstr ""
+
+msgid "Posts rewritten"
+msgstr ""
+
+msgid "Elementor pages rewritten"
+msgstr ""
+
+msgid "These shortcodes could not be mapped (unknown title):"
+msgstr ""
+
+msgid "Source: Contact Form 7"
+msgstr ""
+
+msgid "Contact Form 7 is active. The import recreates every CF7 form as an okf form (fields, notification mail, autoresponder) and rewrites [contact-form-7] usages in posts and Elementor pages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards."
+msgstr ""
+
+msgid "Contact Form 7 forms were found, but the plugin is inactive. The import works anyway — CF7 forms stay untouched."
+msgstr ""
+
+msgid "CF7 form"
+msgstr ""
+
+msgid "Recipient"
+msgstr ""
+
+msgid "imported → #%d"
+msgstr ""
+
+msgid "pending"
+msgstr ""
+
+msgid "Pending shortcode rewrites: %d posts, %d Elementor pages (Elementor data is backed up to _elementor_data_pre_okf_cf7 first)."
+msgstr ""
+
+msgid "Import from Contact Form 7"
+msgstr ""

@@ -776,3 +776,51 @@ msgstr "Optional extensions for oikode-forms."
 msgid "Other Oikode plugins – installable directly from GitHub releases. Integrations activate automatically once a plugin is installed and active."
 msgstr "Other Oikode plugins – installable directly from GitHub releases. Integrations activate automatically once a plugin is installed and active."
 
+
+msgid "Last CF7 import result"
+msgstr "Last CF7 import result"
+
+msgid "Forms imported"
+msgstr "Forms imported"
+
+msgid "Already imported (linked)"
+msgstr "Already imported (linked)"
+
+msgid "Skipped"
+msgstr "Skipped"
+
+msgid "Posts rewritten"
+msgstr "Posts rewritten"
+
+msgid "Elementor pages rewritten"
+msgstr "Elementor pages rewritten"
+
+msgid "These shortcodes could not be mapped (unknown title):"
+msgstr "These shortcodes could not be mapped (unknown title):"
+
+msgid "Source: Contact Form 7"
+msgstr "Source: Contact Form 7"
+
+msgid "Contact Form 7 is active. The import recreates every CF7 form as an okf form (fields, notification mail, autoresponder) and rewrites [contact-form-7] usages in posts and Elementor pages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards."
+msgstr "Contact Form 7 is active. The import recreates every CF7 form as an okf form (fields, notification mail, autoresponder) and rewrites [contact-form-7] usages in posts and Elementor pages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards."
+
+msgid "Contact Form 7 forms were found, but the plugin is inactive. The import works anyway — CF7 forms stay untouched."
+msgstr "Contact Form 7 forms were found, but the plugin is inactive. The import works anyway — CF7 forms stay untouched."
+
+msgid "CF7 form"
+msgstr "CF7 form"
+
+msgid "Recipient"
+msgstr "Recipient"
+
+msgid "imported → #%d"
+msgstr "imported → #%d"
+
+msgid "pending"
+msgstr "pending"
+
+msgid "Pending shortcode rewrites: %d posts, %d Elementor pages (Elementor data is backed up to _elementor_data_pre_okf_cf7 first)."
+msgstr "Pending shortcode rewrites: %d posts, %d Elementor pages (Elementor data is backed up to _elementor_data_pre_okf_cf7 first)."
+
+msgid "Import from Contact Form 7"
+msgstr "Import from Contact Form 7"
