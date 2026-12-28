@@ -82,25 +82,33 @@ final class Cf7Migrator {
 	}
 
 	/**
-	 * Import ausführen. Gibt Report zurück:
-	 * forms: migrated/linked/skipped, rewrites: posts/elementor, unmapped: Shortcodes ohne Titel-Match.
+	 * Komplettlauf: Formulare importieren + Verwendungen umschreiben.
+	 * Für den Assistenten werden die Schritte einzeln aufgerufen
+	 * (import_forms / rewrite) — run() bleibt als Convenience.
 	 */
 	public static function run(): array {
-		$map    = self::map();
 		$report = [
-			'forms'    => [ 'migrated' => 0, 'linked' => 0, 'skipped' => 0 ],
+			'forms'    => self::import_forms(),
 			'rewrites' => [ 'posts' => 0, 'elementor' => 0 ],
 			'unmapped' => [],
 		];
+		$report['rewrites'] = self::rewrite_usages( self::map(), $report['unmapped'] );
+		return $report;
+	}
+
+	/** Schritt 1: CF7-Formulare als okf-Formulare anlegen (idempotent). */
+	public static function import_forms(): array {
+		$map    = self::map();
+		$report = [ 'migrated' => 0, 'linked' => 0, 'skipped' => 0 ];
 
 		foreach ( get_posts( [ 'post_type' => self::SRC_CPT, 'posts_per_page' => -1, 'post_status' => 'any' ] ) as $p ) {
 			if ( isset( $map[ $p->ID ] ) ) {
-				$report['forms']['linked']++;
+				$report['linked']++;
 				continue;
 			}
 			$schema = self::build_schema( $p );
 			if ( empty( $schema['fields'] ) ) {
-				$report['forms']['skipped']++;
+				$report['skipped']++;
 				continue;
 			}
 			$id = FormRepository::save( [
@@ -109,17 +117,22 @@ final class Cf7Migrator {
 				'schema' => $schema,
 			] );
 			if ( is_wp_error( $id ) ) {
-				$report['forms']['skipped']++;
+				$report['skipped']++;
 				continue;
 			}
-			$map[ $p->ID ]        = $id;
+			$map[ $p->ID ]         = $id;
 			$map[ $p->post_title ] = $id; // Titel-Alias für den Shortcode-Rewriter
-			$report['forms']['migrated']++;
+			$report['migrated']++;
 		}
 		update_option( self::MAP_OPT, $map );
-
-		$report['rewrites'] = self::rewrite_usages( $map, $report['unmapped'] );
 		return $report;
+	}
+
+	/** Schritt 2: [contact-form-7]-Verwendungen auf [okf_form] umschreiben. */
+	public static function rewrite(): array {
+		$unmapped = [];
+		$stats    = self::rewrite_usages( self::map(), $unmapped );
+		return [ 'rewrites' => $stats, 'unmapped' => $unmapped ];
 	}
 
 	/** CF7-Meta → okf-Schema. */

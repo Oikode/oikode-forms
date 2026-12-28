@@ -82,34 +82,43 @@ $ok_page_desc  = __( 'Import forms, entries and mail log from the old vr-forms-v
 	<?php endif; ?>
 </div>
 
-<?php if ( $cf7_report || $cf7_last ) : ?>
-<?php if ( $cf7_last ) : ?>
-	<div class="ok-card">
-		<h3><?php esc_html_e( 'Last CF7 import result', 'oikode-forms' ); ?></h3>
-		<table class="ok-table">
-			<tbody>
-				<tr><td><?php esc_html_e( 'Forms imported', 'oikode-forms' ); ?></td><td><?php echo (int) ( $cf7_last['forms']['migrated'] ?? 0 ); ?></td></tr>
-				<tr><td><?php esc_html_e( 'Already imported (linked)', 'oikode-forms' ); ?></td><td><?php echo (int) ( $cf7_last['forms']['linked'] ?? 0 ); ?></td></tr>
-				<tr><td><?php esc_html_e( 'Skipped', 'oikode-forms' ); ?></td><td><?php echo (int) ( $cf7_last['forms']['skipped'] ?? 0 ); ?></td></tr>
-				<tr><td><?php esc_html_e( 'Posts rewritten', 'oikode-forms' ); ?></td><td><?php echo (int) ( $cf7_last['rewrites']['posts'] ?? 0 ); ?></td></tr>
-				<tr><td><?php esc_html_e( 'Elementor pages rewritten', 'oikode-forms' ); ?></td><td><?php echo (int) ( $cf7_last['rewrites']['elementor'] ?? 0 ); ?></td></tr>
-			</tbody>
-		</table>
-		<?php if ( ! empty( $cf7_last['unmapped'] ) ) : ?>
-			<p class="ok-section-description"><?php esc_html_e( 'These shortcodes could not be mapped (unknown title):', 'oikode-forms' ); ?></p>
-			<ul><?php foreach ( $cf7_last['unmapped'] as $u ) : ?><li><code><?php echo esc_html( $u ); ?></code></li><?php endforeach; ?></ul>
-		<?php endif; ?>
-	</div>
-<?php endif; ?>
-
-<?php if ( $cf7_report ) : ?>
+<?php if ( $cf7_report || $cf7_last ) :
+	$cf7_imported = 0;
+	foreach ( $cf7_report as $r ) { if ( $r['migrated'] ) { $cf7_imported++; } }
+	$cf7_all_done = $cf7_report && $cf7_imported === count( $cf7_report );
+	$cf7_rewrites_open = ( $cf7_pending['posts'] + $cf7_pending['elementor'] ) > 0;
+	?>
 <div class="ok-card ok-card-wide">
 	<h3><?php esc_html_e( 'Source: Contact Form 7', 'oikode-forms' ); ?></h3>
 	<p class="ok-section-description">
 		<?php echo $cf7_active
-			? esc_html__( 'Contact Form 7 is active. The import recreates every CF7 form as an okf form (fields, notification mail, autoresponder) and rewrites [contact-form-7] usages in posts and Elementor pages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards.', 'oikode-forms' )
+			? esc_html__( 'Contact Form 7 is active. The assistant recreates every CF7 form as an okf form (fields, notification mail, autoresponder), then rewrites [contact-form-7] usages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards.', 'oikode-forms' )
 			: esc_html__( 'Contact Form 7 forms were found, but the plugin is inactive. The import works anyway — CF7 forms stay untouched.', 'oikode-forms' ); ?>
 	</p>
+
+	<?php if ( $cf7_last ) : ?>
+	<div class="ok-card" style="margin-bottom:16px;">
+		<h3><?php esc_html_e( 'Last step result', 'oikode-forms' ); ?></h3>
+		<table class="ok-table">
+			<tbody>
+			<?php if ( 'rewrite' === $cf7_last['step'] ) : $r = $cf7_last['result']; ?>
+				<tr><td><?php esc_html_e( 'Posts rewritten', 'oikode-forms' ); ?></td><td><?php echo (int) ( $r['rewrites']['posts'] ?? 0 ); ?></td></tr>
+				<tr><td><?php esc_html_e( 'Elementor pages rewritten', 'oikode-forms' ); ?></td><td><?php echo (int) ( $r['rewrites']['elementor'] ?? 0 ); ?></td></tr>
+				<?php if ( ! empty( $r['unmapped'] ) ) : ?>
+					<tr><td><?php esc_html_e( 'Unmappable shortcodes', 'oikode-forms' ); ?></td>
+						<td><?php foreach ( $r['unmapped'] as $u ) : ?><code><?php echo esc_html( $u ); ?></code> <?php endforeach; ?></td></tr>
+				<?php endif; ?>
+			<?php else : $r = $cf7_last['result']; ?>
+				<tr><td><?php esc_html_e( 'Forms imported', 'oikode-forms' ); ?></td><td><?php echo (int) ( $r['migrated'] ?? 0 ); ?></td></tr>
+				<tr><td><?php esc_html_e( 'Already imported (linked)', 'oikode-forms' ); ?></td><td><?php echo (int) ( $r['linked'] ?? 0 ); ?></td></tr>
+				<tr><td><?php esc_html_e( 'Skipped', 'oikode-forms' ); ?></td><td><?php echo (int) ( $r['skipped'] ?? 0 ); ?></td></tr>
+			<?php endif; ?>
+			</tbody>
+		</table>
+	</div>
+	<?php endif; ?>
+
+	<h4><?php esc_html_e( 'Step 1 — Import forms', 'oikode-forms' ); ?></h4>
 	<table class="ok-table">
 		<thead><tr>
 			<th><?php esc_html_e( 'CF7 form', 'oikode-forms' ); ?></th>
@@ -128,14 +137,34 @@ $ok_page_desc  = __( 'Import forms, entries and mail log from the old vr-forms-v
 		<?php endforeach; ?>
 		</tbody>
 	</table>
-	<p class="ok-section-description">
-		<?php printf( esc_html__( 'Pending shortcode rewrites: %d posts, %d Elementor pages (Elementor data is backed up to _elementor_data_pre_okf_cf7 first).', 'oikode-forms' ), (int) $cf7_pending['posts'], (int) $cf7_pending['elementor'] ); ?>
-	</p>
+	<?php if ( ! $cf7_all_done ) : ?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<?php wp_nonce_field( 'okf_run_cf7_migration' ); ?>
 		<input type="hidden" name="action" value="okf_run_cf7_migration">
-		<button class="ok-btn ok-btn-primary" type="submit"><?php esc_html_e( 'Import from Contact Form 7', 'oikode-forms' ); ?></button>
+		<input type="hidden" name="cf7_step" value="import">
+		<button class="ok-btn ok-btn-primary" type="submit"><?php esc_html_e( 'Import forms', 'oikode-forms' ); ?></button>
 	</form>
+	<?php endif; ?>
+
+	<h4 style="margin-top:20px;"><?php esc_html_e( 'Step 2 — Rewrite usages', 'oikode-forms' ); ?></h4>
+	<p class="ok-section-description">
+		<?php printf( esc_html__( 'Pending shortcode rewrites: %d posts, %d Elementor pages (Elementor data is backed up to _elementor_data_pre_okf_cf7 first).', 'oikode-forms' ), (int) $cf7_pending['posts'], (int) $cf7_pending['elementor'] ); ?>
+		<?php esc_html_e( 'Check an imported form first — the rewrite is idempotent and can be repeated.', 'oikode-forms' ); ?>
+	</p>
+	<?php if ( $cf7_rewrites_open ) : ?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php wp_nonce_field( 'okf_run_cf7_migration' ); ?>
+		<input type="hidden" name="action" value="okf_run_cf7_migration">
+		<input type="hidden" name="cf7_step" value="rewrite">
+		<button class="ok-btn ok-btn-primary" type="submit" <?php disabled( ! $cf7_imported ); ?>><?php esc_html_e( 'Rewrite usages', 'oikode-forms' ); ?></button>
+	</form>
+	<?php endif; ?>
+
+	<h4 style="margin-top:20px;"><?php esc_html_e( 'Step 3 — Finish', 'oikode-forms' ); ?></h4>
+	<p class="ok-section-description">
+		<?php echo $cf7_all_done && ! $cf7_rewrites_open
+			? esc_html__( 'All forms imported and usages rewritten. You can now deactivate Contact Form 7 under Plugins.', 'oikode-forms' )
+			: esc_html__( 'After forms are imported and usages rewritten, deactivate Contact Form 7 under Plugins.', 'oikode-forms' ); ?>
+	</p>
 </div>
-<?php endif; ?>
 <?php endif; ?>

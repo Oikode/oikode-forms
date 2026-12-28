@@ -366,8 +366,11 @@ final class Menu {
 		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'okf_run_cf7_migration' ) ) {
 			wp_die( 'Forbidden' );
 		}
-		$result = \Oikode\Forms\Migration\Cf7Migrator::run();
-		set_transient( 'okf_cf7_mig_report', $result, HOUR_IN_SECONDS );
+		$step   = sanitize_key( $_POST['cf7_step'] ?? '' );
+		$result = 'rewrite' === $step
+			? \Oikode\Forms\Migration\Cf7Migrator::rewrite()
+			: \Oikode\Forms\Migration\Cf7Migrator::import_forms();
+		set_transient( 'okf_cf7_mig_report', [ 'step' => $step ?: 'import', 'result' => $result ], HOUR_IN_SECONDS );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG_MIGRATE . '&cf7=1' ) );
 		exit;
 	}

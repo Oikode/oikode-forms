@@ -1128,3 +1128,36 @@ msgstr ""
 
 msgid "Import from Contact Form 7"
 msgstr ""
+
+msgid "Last step result"
+msgstr ""
+
+msgid "Step 1 — Import forms"
+msgstr ""
+
+msgid "Step 2 — Rewrite usages"
+msgstr ""
+
+msgid "Step 3 — Finish"
+msgstr ""
+
+msgid "Import forms"
+msgstr ""
+
+msgid "Rewrite usages"
+msgstr ""
+
+msgid "Unmappable shortcodes"
+msgstr ""
+
+msgid "Check an imported form first — the rewrite is idempotent and can be repeated."
+msgstr ""
+
+msgid "All forms imported and usages rewritten. You can now deactivate Contact Form 7 under Plugins."
+msgstr ""
+
+msgid "After forms are imported and usages rewritten, deactivate Contact Form 7 under Plugins."
+msgstr ""
+
+msgid "The assistant recreates every CF7 form as an okf form (fields, notification mail, autoresponder), then rewrites [contact-form-7] usages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards."
+msgstr ""
