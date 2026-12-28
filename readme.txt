@@ -3,12 +3,16 @@ Contributors: oikode
 Tags: forms, contact form, form builder, conditional logic
 Requires at least: 6.4
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3 or later
 
 Formular-Builder: Mehrseiten-Formulare, Conditional Logic, Mail-Versand (SMTP), Einträge, Vorlagen und Feedback-Seiten.
 
 == Changelog ==
+
+= 1.3.0 =
+* Reply-To pro Mail: Benachrichtigung → Besucher-E-Mail (reply_to_field/Fallback: erstes E-Mail-Feld), Bestätigung → Notification-Empfänger
+* CF7-Importer übernimmt additional_headers Reply-To
 
 = 1.2.0 =
 * CF7-Import als 3-Schritte-Assistent (Import → Umschreiben → Abschluss)
