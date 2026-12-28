@@ -60,6 +60,7 @@ final class Shortcode {
 	public static function assets(): void {
 		wp_register_style( 'okf-frontend', OKF_URL . 'assets/css/okf-frontend.css', [], OKF_VERSION );
 		wp_register_script( 'okf-frontend', OKF_URL . 'assets/js/okf-frontend.js', [], OKF_VERSION, true );
+		wp_localize_script( 'okf-frontend', 'okfAjax', [ 'url' => admin_url( 'admin-ajax.php' ) ] );
 	}
 
 	public static function render( $atts ): string {

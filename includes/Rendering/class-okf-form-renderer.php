@@ -26,7 +26,8 @@ final class FormRenderer {
 		$multi  = count( $pages ) > 1;
 		$has_up = self::has_file_field( $schema );
 
-		$out  = '<form class="okf-form" method="post" action=""' . ( $has_up ? ' enctype="multipart/form-data"' : '' ) . ' data-pages="' . count( $pages ) . '">';
+		$out  = '<form class="okf-form" method="post" action=""' . ( $has_up ? ' enctype="multipart/form-data"' : '' ) . ' data-pages="' . count( $pages ) . '"'
+			. ( ! empty( $schema['settings']['ajax_submit'] ) ? ' data-ajax="1"' : '' ) . '>';
 		$out .= '<input type="hidden" name="okf_form_id" value="' . (int) $form['id'] . '">';
 		$out .= wp_nonce_field( 'okf_submit_' . $form['id'], 'okf_nonce', true, false );
 		$out .= '<input type="hidden" name="okf_ts" value="' . time() . '">';

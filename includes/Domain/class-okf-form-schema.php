@@ -46,6 +46,7 @@ final class FormSchema {
 				'send_confirmation'  => false,
 				'show_title'         => false,
 				'redirect_url'       => '',
+				'ajax_submit'        => false,
 				'feedback_summary'   => false,
 				'feedback_fields'    => [], // leer = alle Eingabefelder
 				'feedback_format'    => 'table', // table|list

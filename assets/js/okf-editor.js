@@ -1093,6 +1093,11 @@
 			msgWrap.style.display = 'page' === mode.value ? 'none' : '';
 		} );
 
+		// AJAX: Absenden ohne Reload (z. B. in Modals — Feedback bleibt sichtbar).
+		panel.appendChild( el( 'h3', '', 'Senden ohne Reload' ) );
+		panel.appendChild( el( 'p', 'okf-ed-cond-hint', 'Das Formular sendet per AJAX — Erfolgsmeldung und Fehler erscheinen direkt im eingebetteten Kontext (z. B. Modal), ohne dass die Seite neu lädt.' ) );
+		panel.appendChild( checkRow( s, 'ajax_submit', 'Formular ohne Seiten-Reload absenden' ) );
+
 		// Zusammenfassung der Eingaben auf der Feedback-Seite
 		panel.appendChild( el( 'h3', '', 'Zusammenfassung anzeigen' ) );
 		panel.appendChild( el( 'p', 'okf-ed-cond-hint', 'Zeigt dem Absender seine Eingaben — inline unter der Erfolgsmeldung oder auf der Zielseite per [okf_feedback].' ) );

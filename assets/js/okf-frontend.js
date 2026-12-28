@@ -117,6 +117,33 @@
 			} );
 		}
 		show( 0 );
+
+		/* ---- AJAX-Submit (kein Reload — Feedback bleibt im Modal/Kontext sichtbar) ---- */
+
+		if ( '1' === form.dataset.ajax ) {
+			form.addEventListener( 'submit', function ( ev ) {
+				ev.preventDefault();
+				var btn = form.querySelector( '.okf-submit' );
+				if ( btn ) { btn.disabled = true; }
+				var fd = new FormData( form );
+				fd.append( 'action', 'okf_submit' );
+				fetch( ( window.okfAjax && window.okfAjax.url ) || '/wp-admin/admin-ajax.php', {
+					method: 'POST', credentials: 'same-origin', body: fd,
+				} ).then( function ( r ) { return r.json(); } ).then( function ( res ) {
+					if ( res && res.success && res.data ) {
+						if ( res.data.redirect ) { location.href = res.data.redirect; return; }
+						var wrap = form.closest( '.okf-wrap' );
+						if ( wrap && res.data.html ) {
+							wrap.innerHTML = res.data.html;
+							wrap.querySelectorAll( '.okf-form[data-pages]' ).forEach( bindForm );
+							wrap.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
+							return;
+						}
+					}
+					if ( btn ) { btn.disabled = false; }
+				} ).catch( function () { if ( btn ) { btn.disabled = false; } } );
+			} );
+		}
 	}
 
 	window.okfBindForm = bindForm;

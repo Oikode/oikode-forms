@@ -29,17 +29,27 @@ final class SubmissionHandler {
 			return;
 		}
 
-		$result = [ 'form_id' => $form_id, 'ok' => false, 'errors' => [], 'values' => [], 'message' => '' ];
+		$result = self::process( $form );
+		if ( wp_doing_ajax() ) {
+			self::respond( $form, $result );
+		}
+		self::finish( $result );
+	}
+
+	/** Validierung + Speicherung + Mails. Gibt das Ergebnis-Array zurück. */
+	private static function process( array $form ): array {
+		$form_id = (int) $form['id'];
+		$result  = [ 'form_id' => $form_id, 'ok' => false, 'errors' => [], 'values' => [], 'message' => '' ];
 
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['okf_nonce'] ?? '' ) ), 'okf_submit_' . $form_id ) ) {
 			$result['message'] = __( 'Security check failed. Please reload the page.', 'oikode-forms' );
-			self::finish( $result );
+			return $result;
 		}
 
 		$spam = SpamGuard::check( $_POST );
 		if ( is_wp_error( $spam ) ) {
 			$result['message'] = $spam->get_error_message();
-			self::finish( $result );
+			return $result;
 		}
 
 		// Uploads zuerst (Validator braucht normalisierte Datei-Infos).
@@ -67,7 +77,7 @@ final class SubmissionHandler {
 		if ( $v['errors'] ) {
 			$result['errors']  = $v['errors'];
 			$result['message'] = __( 'Please check the highlighted fields.', 'oikode-forms' );
-			self::finish( $result );
+			return $result;
 		}
 
 		// Entry speichern
@@ -95,7 +105,25 @@ final class SubmissionHandler {
 			$result['redirect'] = add_query_arg( 'okf_fb', $tok, $result['redirect'] );
 		}
 		do_action( 'okf_submission', $form, $v['values'], $entry_id );
-		self::finish( $result );
+		return $result;
+	}
+
+	/** AJAX-Antwort: fertiges HTML für den Formular-Wrapper (kein Reload nötig). */
+	private static function respond( array $form, array $result ): void {
+		if ( ! empty( $result['ok'] ) ) {
+			if ( ! empty( $result['redirect'] ) ) {
+				wp_send_json_success( [ 'redirect' => $result['redirect'] ] );
+			}
+			$html = '<div class="okf-success" role="status">' . esc_html( $result['message'] ) . '</div>';
+			if ( ! empty( $form['schema']['settings']['feedback_summary'] ) ) {
+				$html .= \Oikode\Forms\Rendering\FormRenderer::summary( $form, $result['values'] );
+			}
+			wp_send_json_success( [ 'ok' => true, 'html' => $html ] );
+		}
+		$ctx  = [ 'values' => $result['values'], 'errors' => $result['errors'] ];
+		$html = ( '' !== $result['message'] ? '<div class="okf-notice" role="alert">' . esc_html( $result['message'] ) . '</div>' : '' )
+			. \Oikode\Forms\Rendering\FormRenderer::render( $form, $ctx );
+		wp_send_json_success( [ 'ok' => false, 'html' => $html ] );
 	}
 
 	/** PRG: Ergebnis in Transient, Redirect zurück auf dieselbe URL. */
