@@ -63,7 +63,8 @@ final class Shortcode {
 	}
 
 	public static function render( $atts ): string {
-		$atts = shortcode_atts( [ 'id' => 0, 'slug' => '', 'title' => '' ], $atts, 'okf_form' );
+		$raw_atts = is_array( $atts ) ? $atts : [];
+		$atts     = shortcode_atts( [ 'id' => 0, 'slug' => '', 'title' => '' ], $atts, 'okf_form' );
 
 		$form = $atts['id'] ? FormRepository::get( (int) $atts['id'] ) : null;
 		if ( ! $form && '' !== $atts['slug'] ) {
@@ -81,6 +82,15 @@ final class Shortcode {
 		// Ergebnis einer Submission (PRG) wiederherstellen
 		$result = SubmissionHandler::take_result( (int) $form['id'] );
 		$ctx    = [ 'values' => $result['values'] ?? [], 'errors' => $result['errors'] ?? [] ];
+
+		// Feld-Presets aus Shortcode-Attributen: v_<feldname>="Wert"
+		if ( ! $result ) {
+			foreach ( $raw_atts as $k => $val ) {
+				if ( is_string( $k ) && str_starts_with( $k, 'v_' ) ) {
+					$ctx['values'][ sanitize_key( substr( $k, 2 ) ) ] = sanitize_text_field( (string) $val );
+				}
+			}
+		}
 
 		$out = '<div id="okf-' . (int) $form['id'] . '" class="okf-wrap">';
 		if ( $result && ! empty( $result['ok'] ) ) {

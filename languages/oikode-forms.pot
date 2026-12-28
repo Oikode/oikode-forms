@@ -1161,3 +1161,9 @@ msgstr ""
 
 msgid "The assistant recreates every CF7 form as an okf form (fields, notification mail, autoresponder), then rewrites [contact-form-7] usages to [okf_form]. Old CF7 forms are kept — you can deactivate CF7 afterwards."
 msgstr ""
+
+msgid "identical to #%d"
+msgstr ""
+
+msgid "recipient variant"
+msgstr ""

@@ -128,10 +128,14 @@ $ok_page_desc  = __( 'Import forms, entries and mail log from the old vr-forms-v
 		<tbody>
 		<?php foreach ( $cf7_report as $r ) : ?>
 			<tr>
-				<td><strong><?php echo esc_html( $r['title'] ); ?></strong> <code>#<?php echo (int) $r['id']; ?></code></td>
+				<td><strong><?php echo esc_html( $r['title'] ); ?></strong> <code>#<?php echo (int) $r['id']; ?></code>
+					<?php if ( ! empty( $r['dup_of'] ) ) : ?>
+						<span class="description">(<?php printf( esc_html__( 'identical to #%d', 'oikode-forms' ), (int) $r['dup_of'] ); ?>)</span>
+					<?php endif; ?></td>
 				<td><?php echo esc_html( $r['recipient'] ); ?></td>
 				<td><?php echo $r['migrated']
 					? sprintf( /* translators: %d: okf form id */ esc_html__( 'imported → #%d', 'oikode-forms' ), (int) $r['migrated'] )
+						. ( ! empty( $r['variant'] ) ? ' · ' . esc_html__( 'recipient variant', 'oikode-forms' ) : '' )
 					: esc_html__( 'pending', 'oikode-forms' ); ?></td>
 			</tr>
 		<?php endforeach; ?>

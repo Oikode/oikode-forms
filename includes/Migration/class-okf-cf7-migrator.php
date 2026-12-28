@@ -36,8 +36,37 @@ final class Cf7Migrator {
 		'acceptance' => 'consent',
 	];
 
+	/** Map-Einträge normalisieren: cf7_id|titel => ['id'=>okf_id, 'variant'=>?string]. */
 	private static function map(): array {
-		return (array) get_option( self::MAP_OPT, [] );
+		$map = (array) get_option( self::MAP_OPT, [] );
+		foreach ( $map as $k => $v ) {
+			if ( is_numeric( $v ) ) {
+				$map[ $k ] = [ 'id' => (int) $v, 'variant' => null ];
+			}
+		}
+		return $map;
+	}
+
+	/**
+	 * Fingerprint für Dedup: identische Feldstruktur + Mail-Templates
+	 * (Empfänger ausgenommen) → gleiche Gruppe.
+	 */
+	private static function fingerprint( \WP_Post $p ): string {
+		$norm = fn( $s ) => preg_replace( '/\s+/', ' ', (string) $s );
+		$mail = get_post_meta( $p->ID, '_mail', true );
+		$m2   = get_post_meta( $p->ID, '_mail_2', true );
+		if ( is_array( $mail ) ) {
+			unset( $mail['recipient'] );
+		}
+		if ( is_array( $m2 ) ) {
+			unset( $m2['recipient'] );
+		}
+		return md5( $norm( get_post_meta( $p->ID, '_form', true ) ) . '|' . serialize( $mail ) . '|' . serialize( $m2 ) );
+	}
+
+	private static function recipient( \WP_Post $p ): string {
+		$mail = get_post_meta( $p->ID, '_mail', true );
+		return is_array( $mail ) ? trim( (string) ( $mail['recipient'] ?? '' ) ) : '';
 	}
 
 	/** WPCF7-Formulare vorhanden (Plugin muss nicht aktiv sein)? */
@@ -59,14 +88,26 @@ final class Cf7Migrator {
 			'orderby'        => 'title',
 			'order'          => 'ASC',
 		] );
-		$out = [];
+		$out    = [];
+		$groups = [];
 		foreach ( $posts as $p ) {
-			$mail = get_post_meta( $p->ID, '_mail', true );
+			$groups[ self::fingerprint( $p ) ][] = $p;
+		}
+		$dup_of = [];
+		foreach ( $groups as $members ) {
+			for ( $i = 1; $i < count( $members ); $i++ ) {
+				$dup_of[ $members[ $i ]->ID ] = $members[0]->ID;
+			}
+		}
+		foreach ( $posts as $p ) {
+			$entry = $map[ $p->ID ] ?? null;
 			$out[] = [
 				'id'        => $p->ID,
 				'title'     => $p->post_title,
-				'recipient' => is_array( $mail ) ? ( $mail['recipient'] ?? '' ) : '',
-				'migrated'  => isset( $map[ $p->ID ] ) ? (int) $map[ $p->ID ] : 0,
+				'recipient' => self::recipient( $p ),
+				'dup_of'    => $dup_of[ $p->ID ] ?? 0,
+				'migrated'  => $entry ? (int) $entry['id'] : 0,
+				'variant'   => $entry['variant'] ?? null,
 			];
 		}
 		return $out;
@@ -96,33 +137,79 @@ final class Cf7Migrator {
 		return $report;
 	}
 
-	/** Schritt 1: CF7-Formulare als okf-Formulare anlegen (idempotent). */
+	/**
+	 * Schritt 1: CF7-Formulare als okf-Formulare anlegen (idempotent).
+	 * Identische Formulare (gleiche Felder + Mails, nur anderer Empfänger)
+	 * werden zu EINEM okf-Formular zusammengeführt: Hidden-Feld okf_variant
+	 * + Mail-Routing (Variante → Empfänger).
+	 */
 	public static function import_forms(): array {
 		$map    = self::map();
 		$report = [ 'migrated' => 0, 'linked' => 0, 'skipped' => 0 ];
+		$posts  = get_posts( [
+			'post_type' => self::SRC_CPT, 'posts_per_page' => -1, 'post_status' => 'any',
+			'orderby' => 'ID', 'order' => 'ASC',
+		] );
 
-		foreach ( get_posts( [ 'post_type' => self::SRC_CPT, 'posts_per_page' => -1, 'post_status' => 'any' ] ) as $p ) {
-			if ( isset( $map[ $p->ID ] ) ) {
+		$groups = [];
+		foreach ( $posts as $p ) {
+			$groups[ self::fingerprint( $p ) ][] = $p;
+		}
+
+		foreach ( $groups as $members ) {
+			$rep = null;
+			foreach ( $members as $m ) {
+				if ( isset( $map[ $m->ID ] ) ) {
+					$rep = $map[ $m->ID ];
+					break;
+				}
+			}
+			$recips = array_unique( array_filter( array_map( [ self::class, 'recipient' ], $members ) ) );
+			$dedup  = count( $members ) > 1 && count( $recips ) > 1;
+
+			if ( ! $rep ) {
+				$schema = self::build_schema( $members[0] );
+				if ( empty( $schema['fields'] ) ) {
+					$report['skipped'] += count( $members );
+					continue;
+				}
+				if ( $dedup ) {
+					$routing = [];
+					foreach ( $members as $m ) {
+						$r = self::recipient( $m );
+						if ( is_email( $r ) ) {
+							$routing[ $m->post_title ] = $r;
+						}
+					}
+					$schema['fields'][] = [
+						'type' => 'hidden', 'name' => 'okf_variant',
+						'label' => __( 'Form', 'oikode-forms' ), 'width' => 'full',
+					];
+					$schema['mail']['routing'] = [ 'field' => 'okf_variant', 'map' => $routing ];
+				}
+				$id = FormRepository::save( [
+					'title'  => $members[0]->post_title,
+					'slug'   => 'okf-' . sanitize_title( $members[0]->post_title ),
+					'schema' => $schema,
+				] );
+				if ( is_wp_error( $id ) ) {
+					$report['skipped'] += count( $members );
+					continue;
+				}
+				$rep = [ 'id' => $id, 'variant' => null ];
+				$report['migrated']++;
+			}
+
+			foreach ( $members as $m ) {
+				if ( isset( $map[ $m->ID ] ) ) {
+					$report['linked']++;
+					continue;
+				}
+				$entry = [ 'id' => $rep['id'], 'variant' => $dedup ? $m->post_title : null ];
+				$map[ $m->ID ]         = $entry;
+				$map[ $m->post_title ] = $entry; // Titel-Alias für den Shortcode-Rewriter
 				$report['linked']++;
-				continue;
 			}
-			$schema = self::build_schema( $p );
-			if ( empty( $schema['fields'] ) ) {
-				$report['skipped']++;
-				continue;
-			}
-			$id = FormRepository::save( [
-				'title'  => $p->post_title,
-				'slug'   => 'okf-' . sanitize_title( $p->post_title ),
-				'schema' => $schema,
-			] );
-			if ( is_wp_error( $id ) ) {
-				$report['skipped']++;
-				continue;
-			}
-			$map[ $p->ID ]         = $id;
-			$map[ $p->post_title ] = $id; // Titel-Alias für den Shortcode-Rewriter
-			$report['migrated']++;
 		}
 		update_option( self::MAP_OPT, $map );
 		return $report;
@@ -290,9 +377,11 @@ final class Cf7Migrator {
 						$unmapped[] = $mm[0];
 						return $mm[0];
 					}
+					$entry   = is_array( $titles[ $t ] ) ? $titles[ $t ] : [ 'id' => (int) $titles[ $t ], 'variant' => null ];
+					$variant = $entry['variant'] ? ' v_okf_variant="' . str_replace( [ '"', '\\' ], '', $entry['variant'] ) . '"' : '';
 					return strpos( $mm[0], '\\"' ) !== false
-						? '[okf_form id=\\"' . $titles[ $t ] . '\\"]'
-						: '[okf_form id="' . $titles[ $t ] . '"]';
+						? str_replace( '"', '\\"', '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']' )
+						: '[okf_form id="' . (int) $entry['id'] . '"' . $variant . ']';
 				},
 				$content
 			);
