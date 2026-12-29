@@ -959,34 +959,6 @@ msgstr "Sicherheitsprüfung fehlgeschlagen. Bitte Seite neu laden."
 msgid "Please check the highlighted fields."
 msgstr "Bitte die markierten Felder prüfen."
 
-#: block-feedback/index.js:10
-msgid "Beliebiges Formular (per Token)"
-msgstr "Beliebiges Formular (per Token)"
-
-#: block-feedback/index.js:20
-msgid "Formular einschränken (optional)"
-msgstr "Formular einschränken (optional)"
-
-#: block-feedback/index.js:29
-msgid "Überschrift (optional)"
-msgstr "Überschrift (optional)"
-
-#: block-feedback/index.js:37
-msgid "Rendert die Eingaben des Absenders (Tabelle/Liste lt. Form-Einstellung). Nur sichtbar nach einer Einsendung."
-msgstr "Rendert die Eingaben des Absenders (Tabelle/Liste lt. Form-Einstellung). Nur sichtbar nach einer Einsendung."
-
-#: block/index.js:9
-msgid "Form wählen…"
-msgstr "Form wählen…"
-
-#: block/index.js:19
-msgid "Formular"
-msgstr "Formular"
-
-#: block/index.js:27
-msgid "Bitte ein Formular auswählen."
-msgstr "Bitte ein Formular auswählen."
-
 #: block-feedback/block.json
 msgctxt "block title"
 msgid "Oikode Form Feedback"
@@ -1004,8 +976,6 @@ msgstr "Oikode-Formular"
 
 #: block/block.json
 msgctxt "block description"
-msgid "Zeigt ein oikode-forms-Formular an."
-msgstr "Zeigt ein oikode-forms-Formular an."
 msgid "Export (Excel)"
 msgstr "Export (Excel)"
 
@@ -1077,7 +1047,6 @@ msgstr "Optionale Erweiterungen für oikode-forms."
 
 msgid "Other Oikode plugins – installable directly from GitHub releases. Integrations activate automatically once a plugin is installed and active."
 msgstr "Weitere Oikode-Plugins – direkt aus GitHub-Releases installierbar. Integrationen aktivieren sich automatisch, sobald ein Plugin installiert und aktiv ist."
-
 
 msgid "Last CF7 import result"
 msgstr "Letztes CF7-Import-Ergebnis"

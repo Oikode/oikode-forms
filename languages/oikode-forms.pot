@@ -1170,3 +1170,23 @@ msgstr ""
 
 msgid "Contact person"
 msgstr ""
+
+#: block/index.js
+msgid "Einstellungen"
+msgstr ""
+
+#: block/index.js
+msgid "Design"
+msgstr ""
+
+#: block/index.js
+msgid "Auswahl"
+msgstr ""
+
+#: block/index.js
+msgid "Keine Design-Optionen – das Formular übernimmt seine Darstellung aus den Formular-Einstellungen."
+msgstr ""
+
+#: block-feedback/index.js
+msgid "Keine Design-Optionen – Tabelle/Liste folgt der Form-Einstellung."
+msgstr ""
