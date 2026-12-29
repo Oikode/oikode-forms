@@ -2,7 +2,7 @@
 	"apiVersion": 3,
 	"name": "oikode-forms/form",
 	"title": "Oikode Form",
-	"category": "oikode",
+	"category": "oikode-forms",
 	"icon": "feedback",
 	"description": "Zeigt ein oikode-forms-Formular an.",
 	"textdomain": "oikode-forms",

@@ -13,8 +13,8 @@ final class Block {
 		add_action( 'init', [ self::class, 'block' ] );
 		// Gemeinsamer oikode-Bereich ganz oben (mit ct-suite etc., dedupe)
 		add_filter( 'block_categories_all', function ( array $cats ) {
-			$cats = array_values( array_filter( $cats, fn( $c ) => 'oikode' !== ( $c['slug'] ?? '' ) ) );
-			array_unshift( $cats, [ 'slug' => 'oikode', 'title' => 'oikode', 'icon' => null ] );
+			$cats = array_values( array_filter( $cats, fn( $c ) => 'oikode-forms' !== ( $c['slug'] ?? '' ) ) );
+			array_unshift( $cats, [ 'slug' => 'oikode-forms', 'title' => 'oikode · Formulare', 'icon' => null ] );
 			return $cats;
 		} );
 	}
